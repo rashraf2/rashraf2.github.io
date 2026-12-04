@@ -42,7 +42,6 @@ body {
     display:flex;
     gap:var(--n2);
     flex-direction: column;
-    flex-grow:1;
     background:rgba(255,255,255,0.15);
     padding:var(--n1);
     border-radius:var(--n1);
@@ -52,6 +51,9 @@ body {
     background:none;
     align-items: center;
     padding:0;
+}
+.cont-item:not(:has(img)) {
+    flex-grow:1;
 }
 h1 {
     line-height:1;
