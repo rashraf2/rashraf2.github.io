@@ -42,7 +42,7 @@ body {
     display:flex;
     gap:var(--n2);
     flex-direction: column;
-    width:100%;
+    flex-grow:1;
     background:rgba(255,255,255,0.15);
     padding:var(--n1);
     border-radius:var(--n1);
