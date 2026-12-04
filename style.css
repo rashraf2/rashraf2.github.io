@@ -62,8 +62,7 @@ h2, h3, h4, h5, h6 {
     font-weight:normal;
 }
 img {
-    width:clamp(100px, 100%, 500px);
-    min-width:clamp(100px, 100%, 500px);
+    min-width:auto;
     border-radius:var(--n1);
     border:3px solid rgba(255,255,255,0.15);
 }
@@ -88,5 +87,8 @@ button {
     }
     html, body {
         font-size:17px;
+    }
+    img {
+        width:100%;
     }
 }
