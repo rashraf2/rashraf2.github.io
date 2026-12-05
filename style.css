@@ -42,14 +42,7 @@ body {
     padding:var(--n1);
     border-radius:var(--n1);
     text-align: left;
-}
-.cont-item:has(img) {
-    background:none;
-    align-items: center;
-    padding:0;
-}
-.cont-item:not(:has(img)) {
-    flex-grow:1;
+    flex:1;
 }
 h1 {
     line-height:1;
@@ -58,7 +51,8 @@ h2, h3, h4, h5, h6 {
     font-weight:normal;
 }
 img {
-    min-width:auto;
+    width:auto;
+    height:fit-content;
     border-radius:var(--n1);
     border:3px solid rgba(255,255,255,0.15);
 }
