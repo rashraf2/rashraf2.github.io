@@ -56,7 +56,7 @@ img {
     border-radius:var(--n1);
     border:3px solid rgba(255,255,255,0.15);
 }
-button {
+button, a {
     background:white;
     font-family: inherit;
     border-radius:var(--n2);
