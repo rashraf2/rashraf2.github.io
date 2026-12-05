@@ -30,13 +30,9 @@ body {
     gap:var(--n2);
     background:rgba(255,255,255,0.15);
     padding:var(--n2);
-    min-height:calc(100vh - var(--n1));
     width:100%;
     word-wrap: break-word;
     overflow-x:hidden;
-}
-#header {
-    min-height:calc(100vh - var(--n2) * 2);
 }
 .cont-item {
     display:flex;
