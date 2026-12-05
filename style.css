@@ -13,7 +13,7 @@ body,
 
 body {
     min-height: 100vh;
-    width:calc(100vw - var(--n2));
+    width:calc(100vw);
     background: hsl(254, 89%, 7%);
     color: white;
     font-family: "Manrope", Arial, Helvetica, sans-serif;
