@@ -73,7 +73,7 @@ button {
     font-weight: bold;
     z-index: 1;
     font-size: 1.2em;
-    border-radius: var(--n1);
+    border-radius: var(--n2);
     padding: calc(var(--n1) * 0.75);
     padding-inline: var(--n1);
     outline: 4px solid transparent;
