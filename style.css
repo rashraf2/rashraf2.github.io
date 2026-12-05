@@ -53,6 +53,7 @@ h2, h3, h4, h5, h6 {
 img {
     width:auto;
     height:fit-content;
+    max-height:300px;
     border-radius:var(--n1);
     border:3px solid rgba(255,255,255,0.15);
 }
