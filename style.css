@@ -58,7 +58,7 @@ img {
     aspect-ratio:16/9;
     border-radius:var(--n1);
     border:3px solid rgba(255,255,255,0.15);
-    padding-inline:3px;
+    padding:5px;
 }
 button, a {
     background:white;
@@ -86,5 +86,6 @@ button, a {
     }
     img {
         width:100%;
+        height:auto;
     }
 }
