@@ -197,7 +197,7 @@ async function themeFunct() {
     }
     if (pass(localStorage.getItem('theme')) == true) {
         if (document.getElementById("selected-btn")) {
-            document.getElementById("selected-btn").id = '';
+            document.getElementById("selected-btn").removeAttribute('id');
         }
         document.querySelectorAll('.theme-btn')[Number(localStorage.getItem('theme'))].click();
     } else {
@@ -233,7 +233,7 @@ function useTheme(selection) {
     document.documentElement.style.setProperty('--b3', 'hsl(' + theme[0] + ',' + theme[1] + ',' + (theme3 - 4) + '%' + ')');
     document.documentElement.style.setProperty('--b4', 'hsla(' + theme[0] + ',' + theme[1] + ',' + theme2 + '%' + ',' + '0.85' + ')');
     if (document.getElementById("selected-btn")) {
-        document.getElementById("selected-btn").id = '';
+        document.getElementById("selected-btn").removeAttribute('id');
     }
     document.querySelectorAll(".theme-btn")[selection].id = ('selected-btn');
     if (document.querySelectorAll('.theme-btn')[selection].getAttribute('color') === 'dark') {
