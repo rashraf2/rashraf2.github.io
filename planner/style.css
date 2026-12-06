@@ -469,9 +469,8 @@ a:focus-visible {
 
 #selected-btn {
     pointer-events: none;
-    outline: 3px solid;
+    outline: 4px solid;
 }
-
 /*Settings (embedded in <nav>)*/
 #settings {
     max-width: 800px;
