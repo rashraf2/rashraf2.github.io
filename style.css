@@ -32,8 +32,6 @@ body {
     display: flex;
     border-radius:var(--n2);
     gap:var(--n2);
-    background:rgba(255,255,255,0.15);
-    padding:var(--n2);
     width:100%;
     word-wrap: break-word;
     align-items:center;
