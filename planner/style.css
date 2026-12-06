@@ -358,6 +358,7 @@ button:active {
 
 #load-img {
     width:25%;
+    max-width:400px;
 }
 
 /*Universal styling for popups*/
