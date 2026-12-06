@@ -23,30 +23,35 @@ window.onload = async function () {
     let errors = 0;
     try {
         await userFunct();
+            updateCounters();
     } catch (error) {
         errors += 1;
         alert('error', 'Can\'t fetch user info.');
     }
     try {
         await themeFunct();
+            updateCounters();
     } catch (error) {
         errors += 1;
         alert('warning', 'No valid theme found.');
     }
     try {
         await setupCheck();
+            updateCounters();
     } catch (error) {
         errors += 1;
         alert('warning', 'Can\'t verify setup has been complete. Fallback will be activated.');
     }
     try {
         await checkboxFunct();
+            updateCounters();
     } catch (error) {
         alert('error', 'Cannot load data for subjects.');
         errors += 1;
     }
     try {
         await loadSettings();
+            updateCounters();
     } catch (error) {
         errors += 1;
         alert('error', 'Cannot load user settings.');
@@ -150,7 +155,7 @@ async function setupCheck() {
     if (localStorage.getItem('setup') !== '1') {
         document.getElementById('setup').classList.add("active");
     }
-    updateCounters();
+    
 }
 async function initializeData() {
     if (pass(localStorage.getItem('pages')) === true) {
@@ -220,7 +225,7 @@ async function checkboxFunct() {
             document.getElementById("points").innerHTML = points;
         })
     }
-    updateCounters();
+    
 }
 function updateSubjects(param1, param2) {
     if (param1 === 'add') {
@@ -251,7 +256,7 @@ async function themeFunct() {
         document.querySelectorAll('.theme-btn')[Number(localStorage.getItem('theme'))].click();
     } else {
     }
-    updateCounters();
+    
 }
 async function userFunct() {
     await initializeData();
@@ -259,7 +264,7 @@ async function userFunct() {
     document.getElementById('pages').innerHTML = pages;
     document.getElementById('points').innerHTML = points;
     document.getElementById('username').innerHTML = username;
-    updateCounters();
+    
     let greeting = Math.floor(Math.random() * strArray.length + 0);
     document.getElementById('load-desc').innerHTML = strArray[greeting] + ', ' + (localStorage.getItem('username') || 'Guest') + '!';
 }
