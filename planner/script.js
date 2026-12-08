@@ -222,8 +222,8 @@ async function checkboxFunct() {
                 updateSubjects('rem', m);
             }
             localStorage.setItem('points', points);
-            document.getElementById('points').innerHTML = points + ' points | Level ' + Math.floor(points / 4);
-            document.getElementById('user-progress').style.width = ((points / 4) - Math.floor(points / 4)) * 100 + '%';
+            document.getElementById('points').innerHTML = points + ' points | Level ' + Math.floor(points / 6);
+            document.getElementById('user-progress').style.width = ((points / 6) - Math.floor(points / 6)) * 100 + '%';
         })
     }
 
@@ -262,8 +262,8 @@ async function userFunct() {
     await initializeData();
     document.getElementById("checkboxes").innerHTML = checkboxes;
     document.getElementById('pages').innerHTML = pages;
-    document.getElementById('points').innerHTML = points + ' points | Level ' + Math.floor(points / 4);
-    document.getElementById('user-progress').style.width = ((points / 4) - Math.floor(points / 4)) * 100 + '%';
+    document.getElementById('points').innerHTML = points + ' points | Level ' + Math.floor(points / 6);
+    document.getElementById('user-progress').style.width = ((points / 6) - Math.floor(points / 6)) * 100 + '%';
     document.getElementById('username').innerHTML = username;
 
     let greeting = Math.floor(Math.random() * strArray.length + 0);
