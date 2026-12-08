@@ -55,7 +55,8 @@
         </div>
         <div class="setup-sect active">
             <h1 class="popup-title">Welcome!</h1>
-            <h2 class="title-small">You'll need to go through some setup steps before you use this application. This only takes
+            <h2 class="title-small">You'll need to go through some setup steps before you use this application. This
+                only takes
                 a
                 few minutes
                 to complete, at most.
@@ -127,43 +128,39 @@
                 view them.
             </h2>
         </div>
-
-        <div class="popup-wrapper">
-            <div class="settings-cont">
-                <div class="title-cont">
-                    <h1 class="title-medium">Grid Layout</h1>
-                    <h2 class="title-small">Change the way that the subject grid appears.</h2>
-                </div>
-                <div class="setting">
-                    <h1 class="setting-title">List subjects</h1><input class="setting-toggle" type="checkbox"
-                        onclick="toggleValues('body', '', 'height:auto');toggleValues('class', 'grid', 'grid-template-columns:repeat(1, 1fr)');">
-                </div>
-                <div class="setting">
-                    <h1 class="setting-title">Tightly packed grid</h1><input class="setting-toggle" type="checkbox"
-                        onclick="toggleValues('class', 'grid', 'gap:10px');toggleValues('id', 'grid-cont', 'padding:10px')">
-                </div>
-
-                <div class="setting">
-
-                    <h1 class="setting-title">Show all grids</h1>
-                    <input class="setting-toggle" type="checkbox" onclick="togglePopup('body', 'all-grids')">
-
-                </div>
+        <div class="settings-cont">
+            <div class="title-cont">
+                <h1 class="title-medium">Grid Layout</h1>
+                <h2 class="title-small">Change the way that the subject grid appears.</h2>
             </div>
-            <div class="settings-cont">
-                <div class="title-cont">
-                    <h1 class="title-medium">Checkboxes</h1>
-                    <h2 class="title-small">Change the checkbox-related settings, like if they appear.</h2>
-                </div>
-                <div class="setting">
+            <div class="setting">
+                <h1 class="setting-title">List subjects</h1><input class="setting-toggle" type="checkbox"
+                    onclick="toggleValues('body', '', 'height:auto');toggleValues('class', 'grid', 'grid-template-columns:repeat(1, 1fr)');">
+            </div>
+            <div class="setting">
+                <h1 class="setting-title">Tightly packed grid</h1><input class="setting-toggle" type="checkbox"
+                    onclick="toggleValues('class', 'grid', 'gap:10px');toggleValues('id', 'grid-cont', 'padding:10px')">
+            </div>
 
-                    <h1 class="setting-title">Show checkboxes</h1><input class="setting-toggle" type="checkbox"
-                        onclick="toggleValues('class', 'subject-marker', 'display:flex')">
+            <div class="setting">
+                <h1 class="setting-title">Show all grids</h1>
+                <input class="setting-toggle" type="checkbox" onclick="togglePopup('body', 'all-grids')">
+            </div>
+        </div>
+        <div class="settings-cont">
+            <div class="title-cont">
+                <h1 class="title-medium">Checkboxes</h1>
+                <h2 class="title-small">Change the checkbox-related settings, like if they appear.</h2>
+            </div>
+            <div class="setting">
 
+                <h1 class="setting-title">Show checkboxes</h1><input class="setting-toggle" type="checkbox"
+                    onclick="toggleValues('class', 'subject-marker', 'display:flex')">
 
-                </div>
 
             </div>
+
+        </div>
 
         </div>
         <div class="settings-cont">
