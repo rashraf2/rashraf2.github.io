@@ -198,7 +198,9 @@ async function initializeData() {
         }
         for (i = 0; i < parsedSubjects.length; i++) {
             if (parsedSubjects[i] === 1) {
+                if (document.querySelectorAll('.subject-marker')[i].checked == false) {
                 document.querySelectorAll('.subject-marker')[i].click();
+                }
             }
             if (parsedSubjects[i] === 2) {
                 document.querySelectorAll('.subject-marker')[i].style.pointerEvents = 'none';
