@@ -354,7 +354,6 @@ justify-content: center;
 .pill {
     display: flex;
     width: 100%;
-    border-radius: var(--n1);
     gap: var(--n2);
     justify-content: space-between;
 }
@@ -362,7 +361,7 @@ justify-content: center;
 .pill-item {
     background: var(--b1);
     padding: var(--n2);
-    border-radius: var(--n1);
+    border-radius: var(--n2);
     width: 100%;
 }
 
