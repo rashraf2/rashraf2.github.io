@@ -198,9 +198,7 @@ async function initializeData() {
         }
         for (i = 0; i < parsedSubjects.length; i++) {
             if (parsedSubjects[i] === 1) {
-                if (document.querySelectorAll('.subject-marker')[i].checked == false) {
                 document.querySelectorAll('.subject-marker')[i].click();
-                }
             }
             if (parsedSubjects[i] === 2) {
                 document.querySelectorAll('.subject-marker')[i].style.pointerEvents = 'none';
@@ -378,13 +376,7 @@ function loadSettings() {
         console.log(savedSettings);
         for (let i = 0; i < savedSettings.length; i++) {
             if (savedSettings[i] === 1) {
-                if (document.getElementById("settings").querySelectorAll(".setting-toggle")[i].checked == false) {
-                document.getElementById("settings").querySelectorAll(".setting-toggle")[i].click();
-                }
-                else {
-                    document.getElementById("settings").querySelectorAll(".setting-toggle")[i].checked = false;
-                    document.getElementById("settings").querySelectorAll(".setting-toggle")[i].click();
-                }
+                 document.getElementById("settings").querySelectorAll(".setting-toggle")[i].click();
             }
         }
     }
