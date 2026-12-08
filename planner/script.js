@@ -353,6 +353,7 @@ async function scrollGrids() {
 }
 function removeStorage(name) {
     localStorage.removeItem(name);
+    alert('success', 'Removed \'' + name + '\'');
 }
 function feedbackLink() {
     let fullLink = "https://docs.google.com/forms/d/e/1FAIpQLScq-h3NGTolFl5qq2NEcNcFDhR_WuW4CI4Y6C3UhDdh5oyBCQ/viewform?usp=pp_url&entry.846208872=" + document.getElementById("feedback_name").value + '&entry.1481142380=' + document.getElementById("feedback_email").value;
