@@ -379,7 +379,7 @@ function loadSettings() {
                 document.getElementById("settings").querySelectorAll(".setting-toggle")[i].click();
                 }
                 else {
-                    document.getElementById("settings").querySelectorAll(".setting-toggle")[i].click();
+                    document.getElementById("settings").querySelectorAll(".setting-toggle")[i]checked = false;
                     document.getElementById("settings").querySelectorAll(".setting-toggle")[i].click();
                 }
             }
