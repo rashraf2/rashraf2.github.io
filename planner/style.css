@@ -625,7 +625,7 @@ justify-content: center;
 }
 
 .theme-btn {
-    font-size: 1.2em;
+    font-size: 1.35em;
     font-weight: bold;
     padding: calc(var(--n1) * 0.75);
 }
@@ -1019,7 +1019,7 @@ body.all-grids {
 
     html,
     body {
-        font-size: 18.25px;
+        font-size: 18.45px;
     }
 }
 
