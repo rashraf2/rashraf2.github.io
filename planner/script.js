@@ -65,14 +65,19 @@ window.onload = async function () {
     await wait(1000);
     finishedLoading();
 }
-function alert(type, info) {
+function alert(type, info, duration) {
     let alert = document.createElement("div");
     alert.classList.add(type);
     alert.classList.add("alert");
     alert.innerHTML = info;
     document.getElementById("alert-cont").appendChild(alert);
-    setTimeout(() => alert.remove(), 1500);
-    setTimeout(() => alert.classList.add("disappear"), 1000);
+    if (duration > 0) {
+      setTimeout(() => alert.remove(), duration + 500);
+        setTimeout(() => alert.classList.add("disappear"), duration);
+    } else {
+        setTimeout(() => alert.remove(), 1500);
+        setTimeout(() => alert.classList.add("disappear"), 1000);
+    }
 }
 function togglePopup(param1, param2, disabled) {
     if (param1 === 'body') {
@@ -376,7 +381,7 @@ function loadSettings() {
         console.log(savedSettings);
         for (let i = 0; i < savedSettings.length; i++) {
             if (savedSettings[i] === 1) {
-                 document.getElementById("settings").querySelectorAll(".setting-toggle")[i].click();
+                document.getElementById("settings").querySelectorAll(".setting-toggle")[i].click();
             }
         }
     }
