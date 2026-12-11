@@ -45,6 +45,7 @@ window.onload = async function () {
     }
     try {
         await checkboxFunct();
+        await loadSubjects();
         updateCounters();
     } catch (error) {
         alert('error', 'Cannot load data for subjects.');
@@ -72,7 +73,7 @@ function alert(type, info, duration) {
     alert.innerHTML = info;
     document.getElementById("alert-cont").appendChild(alert);
     if (duration > 0) {
-      setTimeout(() => alert.remove(), duration + 500);
+        setTimeout(() => alert.remove(), duration + 500);
         setTimeout(() => alert.classList.add("disappear"), duration);
     } else {
         setTimeout(() => alert.remove(), 1500);
@@ -376,13 +377,28 @@ function syncSettings() {
 }
 function loadSettings() {
     if (pass(localStorage.getItem('settingsArray')) == true) {
-
         let savedSettings = JSON.parse(localStorage.getItem("settingsArray"));
         console.log(savedSettings);
         for (let i = 0; i < savedSettings.length; i++) {
             if (savedSettings[i] === 1) {
                 document.getElementById("settings").querySelectorAll(".setting-toggle")[i].click();
             }
+        }
+    }
+}
+
+function syncSubjects() {
+    let subjectArray = new Array;
+    for (let i = 0; i < document.getElementById("grid-cont").querySelectorAll(".subject-desc").length; i++) {
+            subjectArray.push(document.getElementById("grid-cont").querySelectorAll(".subject-desc")[i].innerHTML);
+        }
+    localStorage.setItem("subjects", JSON.stringify(subjectArray));
+}
+function loadSubjects() {
+    if (pass(localStorage.getItem('subjects')) == true) {
+        let savedSubjects = JSON.parse(localStorage.getItem("subjects"));
+        for (let i = 0; i < savedSubjects.length; i++) {
+            document.getElementById("grid-cont").querySelectorAll(".subject-desc")[i].innerHTML = savedSubjects[i];
         }
     }
 }
