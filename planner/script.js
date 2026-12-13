@@ -59,7 +59,6 @@ window.onload = async function () {
         alert('error', 'Cannot load user settings.');
     }
     if (errors === 0) {
-        alert('success', 'Loading has finished!');
     } else {
         alert('warning', 'Loading has finished with ' + errors + ' errors!');
     }

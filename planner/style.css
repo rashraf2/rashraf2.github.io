@@ -203,7 +203,7 @@ button:active {
     color: var(--c1);
     flex: 1;
     outline: none;
-    max-width: 800px;
+    max-width: 1000px;
 
 }
 
@@ -488,7 +488,7 @@ justify-content: center;
     padding: 0;
     width: fit-content;
     height: fit-content;
-    font-size: 45px;
+    font-size: 3rem;
     outline: none;
 }
 
@@ -578,8 +578,8 @@ justify-content: center;
 /*Themes*/
 #themes-popup {
     width: calc(100% - calc(var(--n1) * 2));
-    max-width: 475px;
-    height: 50dvh;
+    max-width: 425px;
+    height: 45dvh;
     box-shadow: 0px 0px 5px 5px var(--b1);
     border-radius: var(--n1);
     margin-inline: var(--n1);
@@ -654,7 +654,7 @@ justify-content: center;
 
 /*Settings (embedded in <nav>)*/
 #settings {
-    max-width: 800px;
+    max-width: 1000px;
 }
 
 .settings-cont button {
@@ -938,7 +938,7 @@ body.all-grids {
 }
 
 /*Media*/
-@media screen and (max-width:800px) {
+@media screen and (max-width:1000px) {
     :root {
         --n1: 22px;
         --n2: 15px;
@@ -1013,7 +1013,7 @@ body.all-grids {
     }
 }
 
-@media screen and (min-width:800px) {
+@media screen and (min-width:1000px) {
 
     html,
     body {
