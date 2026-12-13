@@ -64,7 +64,7 @@ async function sendNumber() {
         alreadyGuessed.push(Number(document.getElementById("number-input").value));
     }
     document.getElementById("number").classList.remove("hidden");
-    await wait(0.1);
+    await wait(0.5);
     document.body.classList.remove("hidden");
     await wait(0.3);
     document.getElementById("main").classList.remove("hidden");
