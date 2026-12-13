@@ -30,8 +30,8 @@ function reset() {
     if (validateNum("max") !== false) {
         max = Number(document.getElementById("max").value);
     }
-    if (max - min < 10 | max - min === 10) {
-        max = min + 10;
+    if (max - min < guesses | max - min === guesses) {
+        max = min + guesses;
     }
     if (validateNum("guess") !== false) {
         guesses = Number(document.getElementById("guess").value);
