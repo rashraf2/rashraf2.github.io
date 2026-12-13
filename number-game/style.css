@@ -1,0 +1,181 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    background: hsl(0, 0%, 15%);
+    font-size: 27.5px;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    color: white;
+    justify-content: center;
+    min-height: 100dvh;
+    flex-direction: column;
+    gap: 20px;
+    transition: 0.3s;
+    padding: 20px;
+    font-family: "DM Sans", Arial, Helvetica, sans-serif;
+}
+
+.cont {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-radius: 20px;
+    background: hsl(0, 0%, 25%);
+    padding: 15px;
+    width: clamp(250px,100%, 500px);
+    text-align: center;
+    transition: 0.3s allow-discrete;
+}
+
+#info {
+    transition: 0.3s allow-discrete;
+    display: block;
+    opacity: 1;
+    text-align: center;
+    filter: none;
+}
+
+#title {
+    font-size: 1.2rem;
+    text-align: left;
+    line-height: 1;
+
+}
+#time {
+    position:fixed;
+    z-index:2;
+    letter-spacing:2px;
+    top:20px;
+    right:20px;
+    padding:5px;
+    background:hsl(0, 0%, 30%);
+    border-radius:10px;
+    padding-inline:10px;
+}
+#guesses {
+    display: flex;
+    gap: 10px;
+    height:fit-content;
+    flex-wrap: wrap;
+}
+#guesses:not(:has(.guess)) {
+    display:none;
+    border:3px solid;
+}
+.guess {
+    padding: 5px;
+    padding-inline: 15px;
+    border-radius:10px;
+    font-size:1rem;
+    font-weight:bold;
+    background: hsl(0, 0%, 15%);
+}
+
+#main.hidden {
+    scale: 0.9;
+    display: none;
+    opacity: 0;
+    transform: translateY(25%);
+}
+
+body.hidden {
+    background: hsl(0, 0%, 0%);
+}
+
+body.hidden #info {
+    display: none;
+    opacity: 0;
+    filter: blur(10px);
+}
+
+#reset {
+    display: none;
+}
+
+#main.disable #reset {
+    display: block;
+}
+
+#main.disable *:not(#reset) {
+    display: none;
+}
+
+#number {
+    font-size: 5rem;
+    line-height:1;
+}
+
+#number {
+    transition: 0.3s allow-discrete;
+    opacity: 1;
+    scale: 1;
+    display: block;
+}
+
+@starting-style {
+    #number {
+        opacity: 0;
+        scale: 1.25;
+    }
+
+    #info {
+        opacity: 0;
+        filter: blur(10px);
+    }
+
+    #main {
+        scale: 0.9;
+        opacity: 0;
+    }
+}
+
+#number.hidden {
+    opacity: 0;
+    scale: 1.25;
+    display: none;
+}
+
+input {
+    color: inherit;
+    font-family: inherit;
+    padding: 15px;
+    display: flex;
+    border: none;
+    text-align: center;
+    font-size: 1rem;
+    background: hsl(0, 0%, 30%);
+    border-radius: 10px;
+}
+
+input::-webkit-inner-spin-button {
+    appearance: none;
+}
+
+button {
+    font-family: inherit;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 1rem;
+    background: hsl(0, 0%, 30%);
+    color: inherit;
+    transition: 0.3s;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    scale: 1.02;
+}
+
+button:active {
+    scale: 0.98;
+}
