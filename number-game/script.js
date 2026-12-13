@@ -53,7 +53,7 @@ window.onload = reset();
 async function sendNumber() {
     if (settings === 1) {
         settings = 0;
-       timeFunct('yes');
+        timeFunct('yes');
         document.getElementById("settings").style.display = "none";
         time_remaining = setInterval(timeFunct, 1000);
     }
@@ -72,33 +72,35 @@ async function sendNumber() {
     }
     let x = document.createElement("span");
     x.innerHTML = document.getElementById("number-input").value.toString();
-    x.className = "guess";
-    document.getElementById("guesses").appendChild(x);
+    x.classList.add("guess");
     document.getElementById("number").innerHTML = document.getElementById("number-input").value;
     document.getElementById("number").classList.remove("hidden");
 
     if (Number(document.getElementById("number-input").value) === number) {
         document.getElementById("main").classList.add("disable");
-                clearInterval(time_remaining);
+        clearInterval(time_remaining);
         document.getElementById("info").innerHTML = "You won! Press \'Reset\' to try again";
     }
     else if (Number(document.getElementById("number-input").value) < number) {
+        x.classList.add("low");
         document.getElementById("info").innerHTML = 'The winning number is higher than this number.';
         guesses -= 1;
         alreadyGuessed.push(Number(document.getElementById("number-input").value));
 
     }
     else if (Number(document.getElementById("number-input").value) > number) {
+        x.classList.add("high");
         document.getElementById("info").innerHTML = 'The winning number is lower than this number.';
         guesses -= 1;
         alreadyGuessed.push(Number(document.getElementById("number-input").value));
     }
     if (guesses === 0) {
         document.getElementById("main").classList.add("disable");
-                clearInterval(time_remaining);
+        clearInterval(time_remaining);
         document.getElementById("info").innerHTML = "You lost. Better luck next time! (Press \'Reset\' to try again.)";
     }
     document.getElementById("number-input").value = '';
+    document.getElementById("guesses").appendChild(x);
     document.getElementById("title").innerHTML = guesses + " guesses left";
 }
 function timeFunct(ignore) {

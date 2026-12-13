@@ -30,7 +30,7 @@ body {
     border-radius: 20px;
     background: hsl(0, 0%, 25%);
     padding: 15px;
-    width: clamp(250px,100%, 500px);
+    width: clamp(250px, 100%, 500px);
     text-align: center;
     transition: 0.3s allow-discrete;
 }
@@ -49,34 +49,57 @@ body {
     line-height: 1;
 
 }
+
 #time {
-    position:fixed;
-    z-index:2;
-    letter-spacing:2px;
-    top:20px;
-    right:20px;
-    padding:5px;
-    background:hsl(0, 0%, 30%);
-    border-radius:10px;
-    padding-inline:10px;
+    position: fixed;
+    z-index: 2;
+    letter-spacing: 2px;
+    top: 20px;
+    right: 20px;
+    padding: 5px;
+    background: hsl(0, 0%, 30%);
+    border-radius: 10px;
+    padding-inline: 10px;
 }
+
 #guesses {
     display: flex;
     gap: 10px;
-    height:fit-content;
+    height: fit-content;
     flex-wrap: wrap;
 }
+
 #guesses:not(:has(.guess)) {
-    display:none;
-    border:3px solid;
+    display: none;
+    border: 3px solid;
 }
+
 .guess {
     padding: 5px;
     padding-inline: 15px;
-    border-radius:10px;
-    font-size:1rem;
-    font-weight:bold;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
     background: hsl(0, 0%, 15%);
+    display:flex;
+    gap:5px;
+    align-items: center;
+    flex-wrap:wrap;
+}
+
+.guess::after {
+    font-family: 'Material Symbols Outlined';
+
+}
+
+.guess.high::after {
+    content: "arrow_drop_down";
+    color:rgb(105, 255, 105);
+}
+
+.guess.low::after {
+    content: "arrow_drop_up";
+    color:rgb(255, 123, 123);
 }
 
 #reset {
@@ -93,7 +116,7 @@ body {
 
 #number {
     font-size: 5rem;
-    line-height:1;
+    line-height: 1;
 }
 
 #number {
