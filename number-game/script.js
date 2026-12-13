@@ -79,6 +79,7 @@ async function sendNumber() {
 
     if (Number(document.getElementById("number-input").value) === number) {
         document.getElementById("main").classList.add("disable");
+                clearInterval(time_remaining);
         document.getElementById("info").innerHTML = "You won! Press \'Reset\' to try again";
     }
     else if (Number(document.getElementById("number-input").value) < number) {
@@ -94,6 +95,7 @@ async function sendNumber() {
     }
     if (guesses === 0) {
         document.getElementById("main").classList.add("disable");
+                clearInterval(time_remaining);
         document.getElementById("info").innerHTML = "You lost. Better luck next time! (Press \'Reset\' to try again.)";
     }
     document.getElementById("number-input").value = '';
