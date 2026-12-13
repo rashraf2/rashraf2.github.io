@@ -22,6 +22,7 @@ function validateNum(req) {
     }
 }
 function reset() {
+    clearInterval(time_remaining);
     document.getElementById("settings").style.display = "flex";
     if (validateNum("min") !== false) {
         min = Number(document.getElementById("min").value);
@@ -29,8 +30,8 @@ function reset() {
     if (validateNum("max") !== false) {
         max = Number(document.getElementById("max").value);
     }
-    if (min === max) {
-        max += 1;
+    if (max - min < 10 | max - min === 10) {
+        max = min + 10;
     }
     if (validateNum("guess") !== false) {
         guesses = Number(document.getElementById("guess").value);
@@ -56,7 +57,6 @@ async function sendNumber() {
         document.getElementById("settings").style.display = "none";
         time_remaining = setInterval(timeFunct, 1000);
     }
-    clearInterval(time_remaining);
     if (document.getElementById("number-input").value === '' || document.getElementById("number-input").value === null || document.getElementById("number-input").value < min || document.getElementById("number-input").value > max) {
         document.getElementById("number-input").value = '';
         document.getElementById("info").innerHTML = "Please enter a number between " + min + ' and ' + max;
@@ -70,10 +70,6 @@ async function sendNumber() {
         document.getElementById("info").innerHTML = "That number was already guessed, try a different one";
         return;
     }
-    document.getElementById("number").classList.add("hidden");
-    document.getElementById("main").classList.add("hidden");
-    document.body.classList.add("hidden");
-    await wait(0.5);
     let x = document.createElement("span");
     x.innerHTML = document.getElementById("number-input").value.toString();
     x.className = "guess";
@@ -100,14 +96,8 @@ async function sendNumber() {
         document.getElementById("main").classList.add("disable");
         document.getElementById("info").innerHTML = "You lost. Better luck next time! (Press \'Reset\' to try again.)";
     }
-    document.getElementById("number").classList.remove("hidden");
-    await wait(0.5);
-    document.body.classList.remove("hidden");
-    await wait(0.3);
-    document.getElementById("main").classList.remove("hidden");
     document.getElementById("number-input").value = '';
     document.getElementById("title").innerHTML = guesses + " guesses left";
-    time_remaining = setInterval(timeFunct, 1000);
 }
 function timeFunct(ignore) {
     if (time >= 0 || ignore === "yes") {
