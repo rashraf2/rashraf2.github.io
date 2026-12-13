@@ -112,6 +112,6 @@ function timeFunct(ignore) {
     } else {
         clearInterval(time_remaining);
         document.getElementById("main").classList.add("disable");
-        document.getElementById("info").innerHTML = "You lost. Better luck next time! (Press \'Reset\' to try again.)";
+        document.getElementById("info").innerHTML = "You ran out of time. Better luck next time! (Press \'Reset\' to try again.)";
     }
 }
