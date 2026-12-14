@@ -7,7 +7,7 @@ let time = 60;
 let time2;
 let time_remaining;
 let req;
-let settings = 0;
+let settings = 1;
 async function wait(time) {
     return new Promise(resolve => {
         setTimeout(resolve, time * 1000);
@@ -100,9 +100,8 @@ async function sendNumber() {
         clearInterval(time_remaining);
         document.getElementById("info").innerHTML = "You lost. Better luck next time!" + " The number was " + number + ".";
     }
-           document.getElementById("number-input").value = '';
+    document.getElementById("number-input").value = '';
     document.getElementById("guesses").appendChild(x);
-    
     document.getElementById("title").innerHTML = guesses + " guesses left";
 }
 function timeFunct(ignore) {
@@ -113,18 +112,17 @@ function timeFunct(ignore) {
             time = Number(time);
             console.log(time2);
         }
-        document.getElementById("time").innerHTML = Math.floor(time / 60) + ':' + time2;
+        document.getElementById("time").inn,erHTML = Math.floor(time / 60) + ':' + time2;
         time -= 1;
     } else {
         clearInterval(time_remaining);
         document.getElementById("main").classList.add("disable");
+        time = 100;
         document.getElementById("info").innerHTML = "You ran out of time. Better luck next time!" + " The number was " + number + ".";
     }
 }
 document.addEventListener("keydown", () => {
     if (event.key === 'Enter') {
         document.getElementById("submit").click();
-    } else {
-        console.log(event.key);
     }
 })
