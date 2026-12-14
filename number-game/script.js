@@ -119,3 +119,10 @@ function timeFunct(ignore) {
         document.getElementById("info").innerHTML = "You ran out of time. Better luck next time!" + " The number was " + number + ".";
     }
 }
+document.addEventListener("keydown", () => {
+    if (event.key === 'Enter') {
+        document.getElementById("submit").click();
+    } else {
+        console.log(event.key);
+    }
+})
