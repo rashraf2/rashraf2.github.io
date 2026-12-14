@@ -22,6 +22,7 @@ function validateNum(req) {
     }
 }
 function reset() {
+           document.getElementById("number-input").value = '';
     clearInterval(time_remaining);
     document.getElementById("settings").style.display = "flex";
     if (validateNum("min") !== false) {
@@ -51,6 +52,7 @@ function reset() {
 }
 window.onload = reset();
 async function sendNumber() {
+       document.getElementById("number-input").value = '';
     if (settings === 1) {
         settings = 0;
         timeFunct('yes');
@@ -99,7 +101,6 @@ async function sendNumber() {
         clearInterval(time_remaining);
         document.getElementById("info").innerHTML = "You lost. Better luck next time!" + " The number was " + number + ".";
     }
-    document.getElementById("number-input").value = '';
     document.getElementById("guesses").appendChild(x);
     document.getElementById("title").innerHTML = guesses + " guesses left";
 }
