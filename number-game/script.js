@@ -56,7 +56,6 @@ window.onload = reset();
 async function sendNumber() {
     if (settings === 1) {
         settings = 0;
-        await reset();
         timeFunct('yes');
         document.getElementById("settings").style.display = "none";
         time_remaining = setInterval(timeFunct, 1000);
