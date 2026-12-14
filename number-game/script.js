@@ -114,7 +114,7 @@ function timeFunct(ignore) {
             time = Number(time);
             console.log(time2);
         }
-        document.getElementById("time").inn,erHTML = Math.floor(time / 60) + ':' + time2;
+        document.getElementById("time").innerHTML = Math.floor(time / 60) + ':' + time2;
         time -= 1;
     } else {
         clearInterval(time_remaining);
