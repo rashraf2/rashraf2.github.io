@@ -97,7 +97,7 @@ async function sendNumber() {
     if (guesses === 0) {
         document.getElementById("main").classList.add("disable");
         clearInterval(time_remaining);
-        document.getElementById("info").innerHTML = "You lost. Better luck next time! (Press \'Reset\' to try again.)";
+        document.getElementById("info").innerHTML = "You lost. Better luck next time!" + " The number was " + number + ".";
     }
     document.getElementById("number-input").value = '';
     document.getElementById("guesses").appendChild(x);
@@ -116,6 +116,6 @@ function timeFunct(ignore) {
     } else {
         clearInterval(time_remaining);
         document.getElementById("main").classList.add("disable");
-        document.getElementById("info").innerHTML = "You ran out of time. Better luck next time! (Press \'Reset\' to try again.)";
+        document.getElementById("info").innerHTML = "You ran out of time. Better luck next time!" + " The number was " + number + ".";
     }
 }
