@@ -39,6 +39,8 @@ function reset() {
     }
     if (validateNum("time-amt") !== false) {
         time = Number(document.getElementById("time-amt").value);
+    } else {
+        time = 60;
     }
     number = Math.floor(Math.random() * (max) + min);
     document.getElementById("main").classList.remove("disable");
