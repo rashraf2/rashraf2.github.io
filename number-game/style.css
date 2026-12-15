@@ -66,6 +66,7 @@ body {
     gap: 10px;
     height: fit-content;
     flex-wrap: wrap;
+    flex-direction:row-reverse;
 }
 
 #guesses:not(:has(.guess)) {
@@ -105,7 +106,7 @@ body {
 #reset {
     display: none;
 }
-
+#main.disable {padding:0px;background:transparent}
 #main.disable #reset {
     display: block;
 }
