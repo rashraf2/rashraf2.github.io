@@ -22,7 +22,7 @@ function validateNum(req) {
     }
 }
 async function reset() {
-           document.getElementById("number-input").value = '';
+    document.getElementById("number-input").value = '';
     clearInterval(time_remaining);
     document.getElementById("settings").style.display = "flex";
     if (validateNum("min") !== false) {
@@ -61,6 +61,8 @@ async function sendNumber() {
         time_remaining = setInterval(timeFunct, 1000);
     }
     if (document.getElementById("number-input").value === '' || document.getElementById("number-input").value === null || document.getElementById("number-input").value < min || document.getElementById("number-input").value > max) {
+        console.log(document.getElementById("number-input").value);
+        console.log(max);
         document.getElementById("number-input").value = '';
         document.getElementById("info").innerHTML = "Please enter a number between " + min + ' and ' + max;
         return;
@@ -125,6 +127,6 @@ function timeFunct(ignore) {
 }
 document.addEventListener("keydown", () => {
     if (event.key === 'Enter') {
-        document.getElementById("submit").click();
+        sendNumber();
     }
 })
