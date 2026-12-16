@@ -126,7 +126,7 @@ function timeFunct(ignore) {
     }
 }
 document.addEventListener("keydown", () => {
-    if (event.key === 'Enter') {
+    if (event.key === 'enter') {
         sendNumber();
     }
 })
