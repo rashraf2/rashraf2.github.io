@@ -45,8 +45,8 @@ async function reset() {
     number = Math.floor(Math.random() * (max) + min);
     document.getElementById("main").classList.remove("disable");
     document.getElementById("number-input").value = 0;
-    document.getElementById("number").innerHTML = '?';
-    document.getElementById("info").innerHTML = 'A number has been chosen between ' + min + ' and ' + max + '.';
+    document.getElementById("number").innerHTML = '';
+    document.getElementById("info").innerHTML = 'A number has been chosen between <b>' + min + '</b> and <b>' + max + '</b>.';
     settings = 1;
     alreadyGuessed = [];
     document.getElementById("guesses").innerHTML = ("");
