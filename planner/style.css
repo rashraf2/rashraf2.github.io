@@ -30,7 +30,7 @@ body {
     padding: var(--n1);
     display: flex;
     flex-direction: column;
-    font-family: "DM Sans", Arial, Helvetica, sans-serif;
+    font-family: "Manrope", Arial, Helvetica, sans-serif;
     font-weight: 450;
     gap: var(--n2);
 
@@ -119,30 +119,33 @@ button:hover,
 button:focus-visible,
 a:hover,
 a:focus-visible {
-    scale: 1.03;
+
     outline: 4px solid var(--c1);
 }
 
 button:active {
-    scale: 0.97;
+    scale: 0.98;
 
 }
+
 .progress {
-    width:250px;
+    width: 250px;
     position: relative;
-    height:var(--n1);
-    background:var(--b1);
-    border-radius:5rem;
-    overflow:hidden;
+    height: var(--n1);
+    background: var(--b1);
+    border-radius: 5rem;
+    overflow: hidden;
 }
+
 .progress-indicator {
-    position:absolute;
-    top:0;
-    left:0;
-    background:var(--c1);
-    height:100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--c1);
+    height: 100%;
 
 }
+
 /*First-time setup*/
 #setup {
     width: 100%;
@@ -163,7 +166,7 @@ button:active {
     display: none;
     justify-content: safe center;
     flex-direction: column;
-    gap: var(--n2);
+    gap: var(--n3);
     background: var(--b2);
     font-size: 1.5em;
     scale: 0.98;
@@ -204,17 +207,19 @@ button:active {
     flex: 1;
     outline: none;
     max-width: 1000px;
+    height: 100%;
 
 }
 
 #prev-button {
-    background: none;
     border: 3px solid var(--c1);
+    background:transparent;
 }
 
 #next-button {
     background: var(--c1);
     color: var(--c2);
+    border: none;
 }
 
 /*Loading screen*/
@@ -345,10 +350,10 @@ button:active {
 
 .title-cont {
     display: flex;
-    width:100%;
+    width: 100%;
     flex-direction: column;
     gap: calc(var(--n3) * 0.6);
-justify-content: center;
+    justify-content: center;
 }
 
 .pill {
@@ -743,6 +748,7 @@ justify-content: center;
     gap: 20px;
     flex-direction: column;
 }
+
 .grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1017,7 +1023,7 @@ body.all-grids {
 
     html,
     body {
-        font-size: 18.45px;
+        font-size: 17.5px;
     }
 }
 
