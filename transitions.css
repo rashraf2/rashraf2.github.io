@@ -1,0 +1,46 @@
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-group(root) {
+    animation-duration: 0.3s;
+}
+
+::view-transition-old(root) {
+    animation-name: leavePage;
+}
+
+::view-transition-new(root) {
+    animation-name: enterPage;
+    animation-delay: 0.5s;
+}
+
+@keyframes leavePage {
+    from {
+        filter: none;
+        scale: 1;
+        opacity: 1;
+    }
+
+    to {
+        filter: blur(15px);
+        scale: 0.98;
+        opacity: 0;
+        transform: translateY(1dvh);
+    }
+}
+
+@keyframes enterPage {
+    from {
+        filter: blur(15px);
+        scale: 0.98;
+        opacity: 0;
+        transform: translateY(1dvh);
+    }
+
+    to {
+        filter: none;
+        scale: 1;
+        opacity: 1;
+    }
+}

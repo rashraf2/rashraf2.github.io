@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    <link rel="stylesheet" href="../transitions.css">
     <link rel="stylesheet" href="style.css?v=2.4000123">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,7 +132,7 @@
         <div class="settings-cont">
             <div class="title-cont">
                 <h1 class="title-medium">Subject Data</h1>
-                            <h2 class="title-small">Save your subjects (the only feature, for now)</h2>
+                <h2 class="title-small">Save your subjects (the only feature, for now)</h2>
             </div>
             <button onclick="syncSubjects()" id=save-btn>Save subjects</button>
         </div>
@@ -195,7 +196,7 @@
             <button onclick="removeStorage('pages')">Delete App Uses</button>
             <button onclick="removeStorage('theme')">Delete Theme</button>
             <button onclick="removeStorage('settingsArray')">Delete Saved Settings</button>
-                        <button onclick="removeStorage('subjects')">Delete Subject Text</button>
+            <button onclick="removeStorage('subjects')">Delete Subject Text</button>
             <button
                 onclick="removeStorage('checkedSubjects');removeStorage('subjects');removeStorage('pages');removeStorage('settingsArray');removeStorage('checkboxes');removeStorage('points');removeStorage('theme');removeStorage('username'); removeStorage('setup')">Full
                 Reset</button>
