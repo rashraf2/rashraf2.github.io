@@ -23,19 +23,19 @@
     }
 
     to {
-        filter: blur(15px);
+        filter: blur(10px);
         scale: 0.98;
         opacity: 0;
-        transform: translateY(1dvh);
+        transform: translateY(3dvh);
     }
 }
 
 @keyframes enterPage {
     from {
-        filter: blur(15px);
+        filter: blur(10px);
         scale: 0.98;
         opacity: 0;
-        transform: translateY(1dvh);
+        transform: translateY(3dvh);
     }
 
     to {
