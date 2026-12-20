@@ -583,8 +583,8 @@ button:active {
 /*Themes*/
 #themes-popup {
     width: calc(100% - calc(var(--n1) * 2));
-    max-width: 425px;
-    height: 45dvh;
+    max-width: 500px;
+    height: 50dvh;
     box-shadow: 0px 0px 5px 5px var(--b1);
     border-radius: var(--n1);
     margin-inline: var(--n1);
