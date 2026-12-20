@@ -8,129 +8,150 @@ body,
 
 :root {
     --n1: 30px;
-    --n2: 15px;
+    --n2: 20px;
+}
+
+html {
+    font-size: 18px;
 }
 
 body {
-    min-height: 100vh;
     width: 100%;
-    scrollbar-width: thin;
-    overflow-x: hidden;
-    overflow-y: auto;
-    background: hsl(0, 0%, 10%);
-    color: white;
-    font-family: "Manrope", Arial, Helvetica, sans-serif;
+    user-select: none;
     padding: var(--n1);
-    font-size: 17px;
     display: flex;
-    flex-direction: column;
     gap: var(--n1);
+    flex-direction: column;
+    color: white;
+    background: hsl(0, 0%, 7%);
+    font-family: "Manrope", Arial, Helvetica, sans-serif;
+}
+
+#nav {
+    display: flex;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: hsla(0, 0%, 0%, 0.25);
+    backdrop-filter: blur(30px) saturate(2.5);
+    z-index: 10;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    font-size: 1.2rem;
+    gap: calc(var(--n1) * 3);
+    padding: calc(var(--n2) / 1.5);
+    padding-inline: var(--n2);
+    height: 80px;
+
+}
+
+#logo {
+    font-weight: bold;
+    font-size: 1.5em;
+}
+
+.title {
+    font-size: 3em;
+    font-weight: 600;
+        
+}
+
+.subtitle {
+    font-weight: normal;
 }
 
 html {
     scrollbar-color: white transparent;
 }
 
-.title {
-    font-size: 4em;
-}
-
-.cont {
-    display: flex;
-    border-radius: var(--n2);
-    gap: var(--n1);
+.container {
+    background: hsl(0, 0%, 15%);
     width: 100%;
-    background: rgb(41, 41, 41);
-    word-wrap: break-word;
-    flex-direction: column;
-    align-items: left;
-    padding: var(--n1);
     border-radius: var(--n1);
-}
-
-.cont-item {
-    display: flex;
+    padding: var(--n1);
     gap: var(--n2);
     flex-direction: column;
-    width: 100%;
- height:100%;
-    text-align: left;
-}
-
-h1 {
-    line-height: 1;
-}
-
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-weight: normal;
-
-}
-
-img {
-    width: clamp(100px, 100%, 600px);
-    aspect-ratio: 16/9;
-    height: fit-content;
-    box-shadow: 0px 0px 10px 3px rgb(19, 19, 19);
-}
-
-button,
-a {
-    background: white;
-    font-family: inherit;
-    border-radius: var(--n2);
-    padding: var(--n2);
-    font-weight: bold;
-    font-size: 1.5rem;
-    border: none;
-    text-align: center;
-    color: black;
-    text-decoration: none;
-    cursor: pointer;
-    padding-inline: var(--n1);
-}
-
-.button-cont {
     display: flex;
-    margin-top: auto;
-    gap: var(--n2);
-
+    justify-content: center;
 }
 
-#projects {
-    display: grid;
+.container.head {
+    padding: 0;
+    background: none;
+    align-items: center;
+    font-size: 0.7em;
+}
 
+.text-cont {
+    gap: 5px;
+    display: flex;
+    flex-direction: column;
+    height:100%;
+}
+
+.text-cont.head {
+    font-size: 0.85em;
+}
+
+.grid {
+    display: grid;
     gap: var(--n1);
     grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
 }
 
-#header {
-    height: calc(100vh - var(--n1) * 2);
+.item {
+    display: flex;
     width: 100%;
+    flex-direction: column;
+    background: hsl(0, 0%, 25%);
     padding: var(--n1);
-    font-size: 1.2em;
-    align-items: center;
-    justify-content: center;
+    gap: var(--n2);
+    border-radius: var(--n2);
 }
 
-@media screen and (max-width:1000px) {
+.item-btn {
+    padding: calc(var(--n2) * 0.8);
+    font-size: 1.5em;
+    width: fit-content;
+    text-decoration: none;
+    padding-inline: calc(var(--n1) * 2);
+    font-family: inherit;
+    border-radius: var(--n2);
+    border: none;
+    background: hsl(0, 0%, 35%);
+    color: white;
+    transition: 0.3s;
+}
 
-    html,
-    body {
-        font-size: 15px;
+.item-btn:hover {
+    background: hsl(0, 0%, 45%);
+}
 
-    }
+img {
+    width: 100%;
+    max-width: 700px;
+    aspect-ratio: 16/9;
+    box-shadow: 0px 0px 10px 5px rgb(38, 38, 38);
+    border-radius: calc(var(--n1) - var(--n2));
+    transition: 0.3s;
+}
 
-    img {
-        width: 100%;
-        height: auto;
-    }
-
-    #projects {
+@media screen and (max-width:800px) {
+    .grid {
         display: flex;
         flex-direction: column;
     }
+
+    :root {
+        --n1: 25px;
+        --n2: 20px;
+    }
+
+    html,
+    body {
+        font-size: 17px;
+    }
+
 }
