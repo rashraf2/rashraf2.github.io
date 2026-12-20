@@ -31,7 +31,7 @@ body {
     display: flex;
     flex-direction: column;
     font-family: "DM Sans", Arial, Helvetica, sans-serif;
-    font-weight: 490;
+    font-weight: 450;
     gap: var(--n2);
 
 }
