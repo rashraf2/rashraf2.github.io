@@ -53,6 +53,7 @@ html {
     gap: var(--n2);
     flex-direction: column;
     width: 100%;
+ height:100%;
     text-align: left;
 }
 
@@ -94,8 +95,9 @@ a {
 
 .button-cont {
     display: flex;
-    gap: var(--n2);
     margin-top: auto;
+    gap: var(--n2);
+
 }
 
 #projects {
