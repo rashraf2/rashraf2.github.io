@@ -50,13 +50,14 @@ body {
 
 #time {
     position: fixed;
-    z-index: 2;
+    z-index: 3;
+    backdrop-filter:blur(10px);
     letter-spacing: 2px;
     top: 20px;
     font-size:1.1em;
     padding:7.5px;
     padding-inline:15px;
-    background:rgba(255, 255, 255, 0.2);
+    background:hsl(0, 0%, 30%);
     border-radius:15px;
     right: 20px;
 }
