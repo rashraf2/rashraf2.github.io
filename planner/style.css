@@ -948,8 +948,8 @@ body.all-grids {
 @media screen and (max-width:1000px) {
     :root {
         --n1: 20px;
-        --n2: 14px;
-        --n3: 10px;
+        --n2: 18px;
+        --n3: 12px;
     }
 
     .grid {
