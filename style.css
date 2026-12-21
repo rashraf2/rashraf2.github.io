@@ -23,7 +23,7 @@ body {
     gap: var(--n1);
     flex-direction: column;
     color: white;
-    background: hsl(0, 0%, 15%);
+    background: hsl(0, 0%, 10%);
     font-family: "Manrope", Arial, Helvetica, sans-serif;
 }
 .title {
