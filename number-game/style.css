@@ -7,13 +7,13 @@
 html,
 body {
     font-size: 27.5px;
+        background: linear-gradient(to bottom, rgb(22, 22, 22), rgb(53, 53, 53));
 }
 
 body {
     display: flex;
     align-items: center;
     color: white;
-    background: linear-gradient(to bottom, rgb(22, 22, 22), rgb(53, 53, 53));
     justify-content: center;
     min-height: 100dvh;
     flex-direction: column;
