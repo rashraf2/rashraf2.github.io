@@ -944,18 +944,18 @@ body.all-grids {
     font-size: 1.7em;
 }
 
-/*Media*/
+/*Media
 @media screen and (max-width:1000px) {
     :root {
         --n1: 20px;
         --n2: 18px;
         --n3: 12px;
     }
-
+*/
     .grid {
         grid-template-columns: repeat(1, 1fr);
-        height: auto;
-    }
+    /*height: auto;*/
+    }/*
 
     body {
         min-height: calc(100dvh - var(--nav));
@@ -1018,7 +1018,7 @@ body.all-grids {
         justify-content: center;
     }
 }
-
+*/
 @media screen and (min-width:1000px) {
 
     html,
