@@ -75,7 +75,7 @@ html {
     display: flex;
     width: 100%;
     flex-direction: column;
-    background: hsl(0, 0%, 25%);
+    background: hsl(0, 0%, 20%);
     padding: var(--n1);
     gap: var(--n2);
     border-radius: var(--n2);
