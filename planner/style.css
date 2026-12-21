@@ -958,8 +958,7 @@ body.all-grids {
     }
 
     body {
-        min-height: calc(100dvh - var(--nav));
-        height: auto;
+        overflow-y:visible;
     }
 
     #loading-screen img {
