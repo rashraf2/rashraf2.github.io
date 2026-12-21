@@ -23,35 +23,9 @@ body {
     gap: var(--n1);
     flex-direction: column;
     color: white;
-    background: hsl(0, 0%, 7%);
+    background: hsl(0, 0%, 15%);
     font-family: "Manrope", Arial, Helvetica, sans-serif;
 }
-
-#nav {
-    display: flex;
-    justify-content: space-between;
-    position: fixed;
-    top: 0;
-    left: 0;
-    background: hsla(0, 0%, 0%, 0.25);
-    backdrop-filter: blur(30px) saturate(2.5);
-    z-index: 10;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    font-size: 1.2rem;
-    gap: calc(var(--n1) * 3);
-    padding: calc(var(--n2) / 1.5);
-    padding-inline: var(--n2);
-    height: 80px;
-
-}
-
-#logo {
-    font-weight: bold;
-    font-size: 1.5em;
-}
-
 .title {
     font-size: 3em;
     font-weight: 600;
@@ -67,10 +41,6 @@ html {
 }
 
 .container {
-    background: hsl(0, 0%, 15%);
-    width: 100%;
-    border-radius: var(--n1);
-    padding: var(--n1);
     gap: var(--n2);
     flex-direction: column;
     display: flex;
