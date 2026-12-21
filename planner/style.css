@@ -20,11 +20,11 @@ body {
     color: var(--c1);
     scrollbar-width: none;
     background-color: var(--b3);
-    overscroll-behavior: none;
 }
 
 body {
     width: 100%;
+    background-color: var(--b3);
     height: calc(100dvh - var(--nav));
     margin-top: var(--nav);
     padding: var(--n1);
@@ -954,12 +954,12 @@ body.all-grids {
 
     .grid {
         grid-template-columns: repeat(1, 1fr);
+        height: auto;
     }
 
     body {
         min-height: calc(100dvh - var(--nav));
         height: auto;
-
     }
 
     #loading-screen img {
