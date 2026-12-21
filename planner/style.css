@@ -19,11 +19,11 @@ body {
     scrollbar-color: var(--b1) transparent;
     color: var(--c1);
     scrollbar-width: none;
+    background-color: var(--b3);
     overscroll-behavior: none;
 }
 
 body {
-    background-color: var(--b3);
     width: 100%;
     height: calc(100dvh - var(--nav));
     margin-top: var(--nav);
@@ -213,7 +213,7 @@ button:active {
 
 #prev-button {
     border: 3px solid var(--c1);
-    background:transparent;
+    background: transparent;
 }
 
 #next-button {
@@ -1000,8 +1000,7 @@ body.all-grids {
             grid-template-columns: repeat(1, 1fr);
         }
 
-        #icon-tray,
-        #nav {
+        #icon-tray {
             gap: 10px;
         }
 
