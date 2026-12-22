@@ -514,7 +514,7 @@ button:active {
     left: 0;
     width: 100%;
     padding:var(--n2);
-    background:red;
+    background-color:transparent;
     flex-direction: column-reverse;
     gap: var(--n2);
 
