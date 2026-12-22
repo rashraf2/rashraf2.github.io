@@ -19,6 +19,7 @@ body {
     align-items: safe center;
     justify-content: safe center;
     flex-direction: column;
+    text-align: center;
 }
 #title {
     font-size:3rem;
