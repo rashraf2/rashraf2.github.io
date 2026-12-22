@@ -437,7 +437,7 @@ button:active {
     justify-content: space-between;
     user-select: none;
     align-items: center;
-    z-index: 3;
+    z-index: 20;
 }
 
 #logo {
