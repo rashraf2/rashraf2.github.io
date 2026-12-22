@@ -12,27 +12,28 @@
     /*b# means "background color #" ex. b1 = background color 1, c# = color#*/
 }
 
-html,
-body {
-    font-size: 16px;
-    letter-spacing: 0.5px;
-    scrollbar-color: var(--c1) var(--b2);
-    color: var(--c1);
+html {
     scrollbar-width: none;
-    font-family: "Manrope", Helvetica, sans-serif;
-    background-color: var(--b3);
+    scrollbar-color: var(--b1) transparent;
 }
 
 body {
-   /* width: 100%;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    scrollbar-color: var(--b1) transparent;
+    color: var(--c1);
+    scrollbar-width: none;
+    background-color: var(--b3);
+    width: 100%;
+    background-color: var(--b3);
     height: calc(100dvh - var(--nav));
-    background-color: var(--b3);*/
     margin-top: var(--nav);
     padding: var(--n1);
-    /*display: flex;
+    display: flex;
     flex-direction: column;
+    font-family: "Manrope", Helvetica, sans-serif;
     font-weight: 450;
-    gap: var(--n2);*/
+    gap: var(--n2);
 
 }
 
@@ -153,7 +154,8 @@ button:active {
     border-radius: 0px;
     top: 0;
     left: 0;
-    z-index: 12;
+    z-index: 11;
+    max-width:none;
     flex-direction: column-reverse;
     padding: var(--n1);
     backdrop-filter: blur(15px);
@@ -427,7 +429,7 @@ button:active {
     left: 0;
     background-color: var(--b2);
     backdrop-filter: blur(50px);
-    box-shadow: 0px 0px 15px 5px var(--b1);
+    box-shadow: 0px 0px 8px 5px var(--b1);
     height: var(--nav);
     width: 100%;
     padding: 14px;
@@ -958,7 +960,8 @@ body.all-grids {
     }
 
     body {
-        overflow-y:visible;
+        min-height: calc(100dvh - var(--nav));
+        height: auto;
     }
 
     #loading-screen img {
