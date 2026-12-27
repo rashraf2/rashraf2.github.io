@@ -292,7 +292,7 @@ button.disabled {
 
 button.disabled:focus,
 button.disabled:focus-visible {
-    outline: none;
+    outline-color: transparent;
 }
 
 /*Loading screen*/
@@ -551,7 +551,7 @@ button.disabled:focus-visible {
 }
 
 .close-btn:hover {
-    outline: none;
+    outline-color: transparent;
 }
 
 .close-btn {
@@ -563,10 +563,9 @@ button.disabled:focus-visible {
     border-radius: 50%;
     padding: calc(var(--n3) * 0.8);
     font-weight: bold;
-    width: fit-content;
     height: fit-content;
     font-size: 2rem;
-    outline: none;
+    outline-color: transparent;
 }
 
 .close-btn:focus-visible {
@@ -759,6 +758,7 @@ button.disabled:focus-visible {
     appearance: none;
     background-color: var(--b2);
     width: 80px;
+    outline: 4px solid transparent;
     height: 30px;
 
 }
@@ -767,6 +767,8 @@ button.disabled:focus-visible {
     height: 100%;
     position: absolute;
     top: 0;
+    content: 'close';
+    color: transparent;
     left: 0;
     font-family: 'Material Symbols Outlined';
     display: flex;
@@ -783,6 +785,7 @@ button.disabled:focus-visible {
 .setting-toggle[type=checkbox]:checked:after {
     transform: translateX(100%);
     content: 'check';
+    color: white;
     background-color: rgb(49, 205, 49);
     font-size: 25px;
     font-weight: bold;
@@ -877,6 +880,7 @@ body.grid-height .subject-grid {
     overflow-x: hidden;
     border-radius: var(--n2);
     padding: var(--n1);
+    outline: 4px solid transparent;
     position: relative;
     color: var(--c1);
     z-index: 1;
@@ -975,7 +979,7 @@ body.grid-height .subject-grid {
 .subject-desc:hover,
 .subject-desc:focus-visible {
     background-color: var(--b4);
-    outline: none;
+    outline-color: transparent;
     padding: 5px;
     padding-inline: 10px;
     border-radius: var(--n2);
