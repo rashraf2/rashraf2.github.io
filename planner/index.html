@@ -3,7 +3,7 @@
 
 <head>
     <link rel="stylesheet" href="../transitions.css">
-    <link rel="stylesheet" href="style.css?v=2.421">
+    <link rel="stylesheet" href="style.css?v=2.0_release">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -15,7 +15,7 @@
     <style></style>
 </head>
 
-<body class="loading">
+<body class="overflow">
     <!--Alert container-->
     <div id="alert-cont">
     </div>
@@ -50,58 +50,60 @@
         </div>
     </div>
     <div id="setup" class="popup">
+        <span>Planner Onboarding Experience version 2</span>
         <div class="setup-buttons">
-            <button id="prev-button" onclick="setup('back')" style="display:none">Back</button>
+            <button id="prev-button" onclick="setup('back')" class="disabled">Back</button>
             <button id="next-button" onclick="setup('next')">Next</button>
         </div>
         <div class="setup-sect active">
-            <h1 class="popup-title">Welcome!</h1>
-            <h2 class="title-small">You'll need to go through some setup steps before you use this application. This
-                only takes
-                a
-                few minutes
-                to complete, at most.
-            </h2>
+            <div class="title-cont">
+                <h1 class="popup-title">Welcome!</h1>
+                <h2 class="title-small">You'll need to go through some setup steps before you use this application. This
+                    should go by quickly!
+                </h2>
+            </div>
         </div>
         <div class="setup-sect">
-            <h1 class="popup-title">Name</h1>
-            <h2 class="title-small">What should we call you? We'll use this mainly for your account section and
-                greetings.</h2>
+            <div class="title-cont">
+                <h1 class="popup-title">Name</h1>
+                <h2 class="title-small">What should we call you? We'll use this mainly for your account section and
+                    greetings.</h2>
+            </div>
             <input type="text" id="username-input" placeholder="Username">
         </div>
-        <div class="setup-sect">
-            <h1 class="popup-title">Theme</h1>
-            <h2 class="title-small">After you're done, you can select a theme to customize your experience.</h2>
+        <div class="setup-sect ignore">
+            <div class="title-cont">
+                <h1 class="popup-title">Subjects</h1>
+                <h2 class="title-small">Add as many as you want! Most people usually need around five or six. A subject
+                    page can have up to 6 subjects. To add one, type a name in, then simply press 'Add subject'.
+                    Need more pages? Press 'New page' to create one - they are cycled on desktop and mobile.
+                </h2>
+            </div>
+            <button onclick="customSubjects('page')">New page</button>
+            <div class="auto-grid" id="subject-datalist">
+                <div class="popup-cont subject-page"><button onclick="this.parentElement.remove()"
+                        class="small disabled" disabled aria-disabled="true">Delete
+                        Page</button><input class="subject-input"><button class="small"
+                        onclick="customSubjects('add',this.parentElement.querySelector('.flex-list'))">Add to
+                        page</button>
+                    <div class="flex-list"></div>
+                </div>
+            </div>
         </div>
         <div class="setup-sect">
-            <h1 class="popup-title">Account Center</h1>
-            <h2 class="title-small">Your stats have become easier to view. You can see more about this on the
-                <b>Accounts</b> page.
-            </h2>
+            <div class="title-cont">
+                <h1 class="popup-title">Beta Notice</h1>
+                <h2 class="title-small">You may experience bugs, since this release is new and it has been fully rebuilt
+                    from
+                    the ground-up. We apologize if this occurs.</h2>
+            </div>
         </div>
         <div class="setup-sect">
-            <h1 class="popup-title">Newer Layout</h1>
-            <h2 class="title-small">The app has some layout changes to help make things flow smoothly. If you're coming
-                from older versions of the app, this should be easy to adjust to - we've
-                kept the user experience similar, with some enhancements.
-            </h2>
-        </div>
-        <div class="setup-sect">
-            <h1 class="popup-title">Better Settings</h1>
-            <h2 class="title-small"> The settings page is redesigned and now saves your data when you close it, so
-                nothing gets toggled again.</h2>
-        </div>
-        <div class="setup-sect">
-            <h1 class="popup-title">Beta Notice</h1>
-            <h2 class="title-small">You may experience bugs, since this release is new and it has been fully rebuilt
-                from
-                the ground-up. We apologize if this occurs.</h2>
-        </div>
-        <div class="setup-sect">
-            <h1 class="popup-title">That's It!</h1>
-            <h2 class="title-small">You've completed the setup successfully!</h2>
-            <button style="background:var(--c1);color:var(--c2);font-size:1em;outline:none"
-                onclick="setup('done')">Finish
+            <div class="title-cont">
+                <h1 class="popup-title">That's It!</h1>
+                <h2 class="title-small">You've completed the setup successfully!</h2>
+            </div>
+            <button onclick="setup('done')">Finish
                 Setup</button>
         </div>
     </div>
@@ -129,7 +131,7 @@
                 view them.
             </h2>
         </div>
-        <div class="settings-cont">
+        <div class="popup-cont">
             <div class="title-cont">
                 <h1 class="title-medium">Subject Data</h1>
                 <h2 class="title-small">Save your subjects (the only feature, for now)</h2>
@@ -137,7 +139,7 @@
             <button onclick="syncSubjects()" id=save-btn>Save subjects</button>
         </div>
         </div>
-        <div class="settings-cont">
+        <div class="popup-cont">
             <div class="title-cont">
                 <h1 class="title-medium">Grid Layout</h1>
                 <h2 class="title-small">Change the way that the subject grid appears.</h2>
@@ -155,8 +157,12 @@
                 <h1 class="setting-title">Show all grids</h1>
                 <input class="setting-toggle" type="checkbox" onclick="togglePopup('body', 'all-grids')">
             </div>
+            <div class="setting">
+                <h1 class="setting-title">No grid height limit (desktop)</h1>
+                <input class="setting-toggle" type="checkbox" onclick="togglePopup('body', 'grid-height')">
+            </div>
         </div>
-        <div class="settings-cont">
+        <div class="popup-cont">
             <div class="title-cont">
                 <h1 class="title-medium">Checkboxes</h1>
                 <h2 class="title-small">Change the checkbox-related settings, like if they appear.</h2>
@@ -172,7 +178,7 @@
         </div>
 
         </div>
-        <div class="settings-cont">
+        <div class="popup-cont">
             <div class="title-cont">
                 <h1 class="title-medium">Other</h1>
                 <h2 class="title-small">These settings do not have a specific category at the moment.</h2>
@@ -185,94 +191,103 @@
             </div>
 
         </div>
-        <div class="settings-cont">
+        <div class="popup-cont">
             <div class="title-cont">
                 <h1 class="title-medium dangerous">Data deletion</h1>
-                <h2 class="title-small">Stored on your device. Refresh to apply.</h2>
+                <h2 class="title-small">Use with caution - deletion is irriversable. Refresh to apply.</h2>
             </div>
+            <button onclick="removeStorage('subjects')">Delete Subject Text</button>
+            <button onclick="removeStorage('subjectNames'); removeStorage('setup')">Delete All Subject Data</button>
             <button onclick="removeStorage('username'); removeStorage('setup')">Delete Username</button>
             <button onclick="removeStorage('points');removeStorage('checkedSubjects')">Delete Points</button>
             <button onclick="removeStorage('checkboxes')">Delete Checkbox Data</button>
             <button onclick="removeStorage('pages')">Delete App Uses</button>
             <button onclick="removeStorage('theme')">Delete Theme</button>
             <button onclick="removeStorage('settingsArray')">Delete Saved Settings</button>
-            <button onclick="removeStorage('subjects')">Delete Subject Text</button>
             <button
-                onclick="removeStorage('checkedSubjects');removeStorage('subjects');removeStorage('pages');removeStorage('settingsArray');removeStorage('checkboxes');removeStorage('points');removeStorage('theme');removeStorage('username'); removeStorage('setup')">Full
+                onclick="removeStorage('checkedSubjects');removeStorage('subjectNames');removeStorage('subjects');removeStorage('pages');removeStorage('settingsArray');removeStorage('checkboxes');removeStorage('points');removeStorage('theme');removeStorage('username'); removeStorage('setup')">Full
                 Reset</button>
 
         </div>
-        <div class="settings-cont">
+        <div class="popup-cont">
             <div class="title-cont">
                 <h1 class="title-medium">Feedback</h1>
-                <h2 class="title-small">Let us know what you think! Fill out the forms below to pre-fill the link
-                    automatically (both are optional).</h2>
+                <h2 class="title-small">We'd love to hear your bug reports, suggestions, compliments, or complaints to
+                    make Planner better!</h2>
             </div>
             <input type="text" id="feedback_name" placeholder="Name">
-            <input type="text" id="feedback_email" placeholder="Email">
+            <input type="email" id="feedback_email" placeholder="Email">
             <button onclick="feedbackLink()">Send
                 feedback</button>
         </div>
-        <span style="text-align:center">Planner, and its subsidaries © 2025-2026 Rayaan Ashraf</span>
+        <span style="text-align:center">Planner, and its subsidaries © 2025-2026 Rayaan Ashraf.</span>
     </menu>
-    <div class="popup" id="themes-popup">
+    <div class="popup_" id="themes-popup" tabindex="2">
         <div class="title-cont">
             <h1 class="popup-title">Themes</h1>
             <h2 class="title-small">Adjust the colors of your app to a multitude of varients.</h2>
         </div>
-
-        <button class="theme-btn" id=selected-btn bg="hsl(0,0%,15%)">
-            <div class="button-color"></div>Black Mode
-        </button>
-        <button class="theme-btn" bg="hsl(0,0%,20%)">
-            <div class="button-color"></div>Dark Mode
-        </button>
-        <button class="theme-btn" bg="hsl(0,0%,90%)" color="dark">
-            <div class="button-color"></div>Light Mode
-        </button>
-        <button bg="hsl(0,50%,25%)" color='yes' class="theme-btn">
-            <div class="button-color"></div>Ruby
-            Red
-        </button>
-        <button bg="hsl(33,95%,20%)" color='yes' class="theme-btn">
-            <div class="button-color"></div>Fiery
-            Orange
-        </button>
-        <button bg="hsl(33,100%,30%)" color='yes' class="theme-btn">
-            <div class="button-color"></div>Vivid Orange
-        </button>
-        <button bg="hsl(235,45%,25%)" color='yes' class="theme-btn">
-            <div class="button-color"></div>Midnight
-            Blue
-        </button>
-        <button bg="hsl(174,50%,26.2%)" color="yes" class="theme-btn">
-            <div class="button-color"></div>Teal
-        </button>
-        <button bg="hsl(210,50%,40%)" color='yes' class="theme-btn">
-            <div class="button-color"></div>Sky
-            Blue
-        </button>
-        <button bg="hsl(127,45%,28%)" color='yes' class="theme-btn">
-            <div class="button-color"></div>Forest
-            Green
-        </button>
-        <button bg="hsl(135,50%,40%)" color="yes" class="theme-btn">
-            <div class="button-color"></div>Lime
-        </button>
-        <button bg="hsl(282,60%,25%)" color='yes' class="theme-btn">
-            <div class="button-color"></div>Lavender
-            Purple
-        </button>
-        <button bg="hsl(275,85%,40%)" color="yes" class="theme-btn">
-            <div class="button-color"></div>Royal
-            Purple
-        </button>
-        <button bg="hsl(310,55%,40.2%)" color="yes" class="theme-btn">
-            <div class="button-color"></div>Bubblegum
-        </button>
-        <button bg="hsl(36,40%,45%)" color="yes" class="theme-btn">
-            <div class="button-color"></div>Wood
-        </button>
+        <div class="popup-cont">
+            <h1 class="title-medium">Normal</h1>
+            <button class="theme-btn" bg="hsl(0,0%,25%)" id=selected-btn>
+                <div class="button-color"></div>Dark Mode
+            </button>
+            <button class="theme-btn" bg="hsl(0,0%,85%)" color="dark">
+                <div class="button-color"></div>Light Mode
+            </button>
+            <button bg="hsl(0,50%,25%)" class="theme-btn">
+                <div class="button-color"></div>Ruby
+                Red
+            </button>
+            <button bg="hsl(33,95%,20%)" class="theme-btn">
+                <div class="button-color"></div>Fiery
+                Orange
+            </button>
+            <button bg="hsl(33,100%,30%)" class="theme-btn">
+                <div class="button-color"></div>Vivid Orange
+            </button>
+            <button bg="hsl(235,45%,25%)" class="theme-btn">
+                <div class="button-color"></div>Midnight
+                Blue
+            </button>
+            <button bg="hsl(174,50%,26.2%)" class="theme-btn">
+                <div class="button-color"></div>Teal
+            </button>
+            <button bg="hsl(210,50%,40%)" class="theme-btn">
+                <div class="button-color"></div>Sky
+                Blue
+            </button>
+            <button bg="hsl(127,45%,25%)" class="theme-btn">
+                <div class="button-color"></div>Forest
+                Green
+            </button>
+            <button bg="hsl(135,50%,40%)" class="theme-btn">
+                <div class="button-color"></div>Lime
+            </button>
+            <button bg="hsl(282,60%,25%)" class="theme-btn">
+                <div class="button-color"></div>Lavender
+                Purple
+            </button>
+            <button bg="hsl(275,85%,40%)" class="theme-btn">
+                <div class="button-color"></div>Royal
+                Purple
+            </button>
+            <button bg="hsl(310,55%,40.2%)" class="theme-btn">
+                <div class="button-color"></div>Bubblegum
+            </button>
+            <button bg="hsl(36,40%,45%)" class="theme-btn">
+                <div class="button-color"></div>Wood
+            </button>
+        </div>
+        <div class="popup-cont">
+            <h1 class="title-medium">Festive</h1>
+            <button bg="hsl(210, 90%, 90%)" color="dark" class="theme-btn">
+                <div class="button-color"></div>Icy Blue
+            </button>
+            <button bg="hsl(35, 25%, 50%)" class="theme-btn">
+                <div class="button-color"></div>Hot Chocolate
+            </button>
+        </div>
     </div>
     <div class="popup" id="accounts">
         <button class="close-btn" aria-label="Close" onclick="togglePopup('accounts', 'active'
@@ -282,7 +297,7 @@
             <h2 class="title-small">View insights about your data on the current user account.</h2>
         </div>
         <div class="popup-wrapper">
-            <div class="popup-item darker">
+            <div class="popup-cont">
                 <div class="title-cont" style=align-items:center>
                     <h2 class="title-large" id="username">Active User</h2>
                     <div class="progress"><span id="user-progress" class="progress-indicator"></span></div>
@@ -308,40 +323,31 @@
     <div class="popup" id="updates">
         <div class="title-cont">
             <h1 class="popup-title">Update Log</h1>
-            <h2 class="title-small">Applicable to versions 1.0-1.99 of Planner.
-            </h2>
+            <h2 class="title-small">Version 2 | 12/26/2026</h2>
         </div>
         <button class="close-btn" aria-label="Close" onclick="togglePopup('updates', 'active'
                 ),  document.getElementById('overlay').classList.remove('active')">Close</button>
         <div class="popup-wrapper">
             <div class="popup-item">
-                <h1 class="title-medium">Better Settings</h1>
-                <h2 class="title-small">Newer toggles, more options, and a grid-style layout to minimize scrolling
-                    on larger screens, while preventing small screens from overflowing.
+                <h1 class="title-medium">Add any subject</h1>
+                <h2 class="title-small">Not all situations are the same - and Planner is now built on this idea. Choose
+                    your own
+                    subjects - no presets, no forced list to follow. Add 6 or add 20, Planner can handle it all. It also
+                    saves them. If you've been using Planner, please note that old subjects will disappear and you will
+                    need to
+                    enter your own, since the data system operates based on several different inputs.
                 </h2>
             </div>
             <div class="popup-item">
-                <h1 class="title-medium">Unified popups</h1>
-                <h2 class="title-small">Noticed that everything looks similar? We addressed the
-                    problem of inconsistency in popups to refine
-                    the experience.
-                </h2>
+                <h1 class="title-medium">Minor improvements</h1>
+                <h2 class="title-small">Small code tweaks for decluttering and readability. Your progress should remain
+                    unaffected.</h2>
             </div>
             <div class="popup-item">
-                <h1 class="title-medium">Code efficiency</h1>
-                <h2 class="title-small">Planner takes up substantially less space than its predecessors, allowing for
-                    the same core
-                    functions, while making load times shorter.
-            </div>
-            <div class="popup-item">
-                <h1 class="title-medium">More insights</h1>
-                <h2 class="title-small">Curious about where you are in terms of usage? Check out the new <b>Account</b>
-                    section!
-                </h2>
-            </div>
-            <div class="popup-item">
-                <h1 class="title-medium">Public Access</h1>
-                <h2 class="title-small">Just like in the old days, access this anytime in your browser.
+                <h1 class="title-medium">Accessibility Tweaks</h1>
+                <h2 class="title-small">To ensure a good experience for all users, tabbing logic has now been fixed:
+                    only buttons relevant to the current menu
+                    will accept tabbing.
                 </h2>
             </div>
             <span class="title-small">We hope you enjoy this update! You can send us your feedback whenever you like in
@@ -349,52 +355,10 @@
         </div>
     </div>
     <div id="grid-cont">
-        <div class="grid">
-            <div class="subject" style="background-color:rgb(139, 22, 22)">
-                <input class="subject-marker" type="checkbox">
-                <h1 class="subject-title">Algebra</h1>
-                <h2 class="subject-desc" contenteditable=true></h2>
-            </div>
-            <div class="subject" style="background-color:rgb(166, 101, 15)">
-                <input class="subject-marker" type="checkbox">
-                <h1 class="subject-title">Geometry</h1>
-                <h2 class="subject-desc" contenteditable=true></h2>
-            </div>
-            <div class="subject" style="background-color:rgb(27, 58, 125)">
-                <input class="subject-marker" type="checkbox">
-                <h1 class="subject-title">English</h1>
-                <h2 class="subject-desc" contenteditable=true></h2>
-            </div>
-            <div class="subject" style="background-color:rgb(17, 74, 5)">
-                <input class="subject-marker" type="checkbox">
-                <h1 class="subject-title">Science</h1>
-                <h2 class="subject-desc" contenteditable=true></h2>
-            </div>
-            <div class="subject" style="background-color:rgb(82, 15, 79)">
-                <input class="subject-marker" type="checkbox">
-                <h1 class="subject-title">Ancient History</h1>
-                <h2 class="subject-desc" contenteditable=true></h2>
-            </div>
-        </div>
-        <div class="grid inactive">
-            <div class="subject" style="background-color:rgb(139, 22, 22)">
-                <input class="subject-marker" type="checkbox">
-                <h1 class="subject-title">Chinese</h1>
-                <h2 class="subject-desc" contenteditable=true></h2>
-            </div>
-            <div class="subject" style="background-color:rgb(132, 125, 22)">
-                <input class="subject-marker" type="checkbox">
-                <h1 class="subject-title">Latin</h1>
-                <h2 class="subject-desc" contenteditable=true></h2>
-            </div>
-            <div class="subject" style="background-color:rgb(27, 58, 125)">
-                <input class="subject-marker" type="checkbox">
-                <h1 class="subject-title">Spanish</h1>
-                <h2 class="subject-desc" contenteditable=true></h2>
-            </div>
-        </div>
+        <h1 class="title-medium">No subjects found</h1>
+        <button onclick="localStorage.removeItem('setup');window.location.reload()" style="font-size:1.5rem">Restart setup</button>
     </div>
 </body>
-<script src='script.js?v=2.4421'></script>
+<script src='script.js?v=2.0_release'></script>
 
 </html>

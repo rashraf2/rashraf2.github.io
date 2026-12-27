@@ -1,8 +1,8 @@
 :root {
-    --b3: hsl(0, 0%, 7%);
-    --b2: hsl(0, 0%, 13%);
-    --b1: hsl(0, 0%, 18%);
-    --b4: hsl(0, 0%, 7%, 0.5);
+    --b3: hsl(0, 0%, 26%);
+    --b2: hsl(0, 0%, 30%);
+    --b1: hsl(0, 0%, 35%);
+    --b4: hsl(0, 0%, 26%, 0.5);
     --c1: white;
     --c2: black;
     --n1: 24px;
@@ -37,9 +37,9 @@ body {
 
 }
 
-body.loading {
+body.overflow {
     overflow: hidden;
-    /*When loading screen is shown, overflow hidden*/
+    /*When loading screen is shown, or overflow needs to be hidden*/
 }
 
 * {
@@ -67,6 +67,39 @@ h6 {
     font-weight: unset;
 }
 
+.title-small {
+    font-size: 1.3em;
+}
+
+.title-medium {
+    font-size: 2.5em;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.title-large {
+    font-size: 3em;
+    font-weight: bold;
+}
+
+.no-bold {
+    font-weight: normal;
+}
+
+.dangerous::after {
+    content: "error";
+    font-family: 'material symbols outlined';
+    font-size: 1em;
+    font-weight: 100;
+
+}
+
+.dangerous {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
 button,
 a {
     font-family: inherit;
@@ -80,27 +113,20 @@ a {
     text-align: center;
     z-index: 1;
     font-size: 1.3em;
-    border-radius: var(--n1);
+    border-radius: var(--n2);
     padding: calc(var(--n1) * 0.75);
     padding-inline: var(--n1);
     outline: 4px solid transparent;
 
 }
 
-.button-color {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    height: calc(100% - var(--n2));
-    aspect-ratio: 1/1;
-    border-radius: var(--n2);
-    right: calc(var(--n2) / 2);
-    transform: translate(0, -50%);
+button.small {
+    font-size: 1.15em;
 }
 
 input {
     padding: var(--n2);
-    background: var(--b1);
+    background-color: var(--b1);
     border-radius: var(--n1);
     color: var(--c1);
     border: none;
@@ -133,7 +159,7 @@ button:active {
     width: 250px;
     position: relative;
     height: var(--n1);
-    background: var(--b1);
+    background-color: var(--b1);
     border-radius: 5rem;
     overflow: hidden;
 }
@@ -142,9 +168,54 @@ button:active {
     position: absolute;
     top: 0;
     left: 0;
-    background: var(--c1);
+    background-color: var(--c1);
     height: 100%;
 
+}
+
+.auto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: var(--n1);
+    width: 100%;
+}
+
+.subject-page {
+    width: 100%;
+    padding: var(--n1);
+    display: flex;
+    flex-direction: column;
+    gap: var(--n2);
+    background: var(--b2);
+}
+
+.flex-list {
+    display: flex;
+    gap: var(--n2);
+    flex-wrap: wrap;
+}
+
+.flex-list:empty {
+    display: none;
+}
+
+.subject-pill {
+    background: var(--b1);
+    padding: calc(var(--n3) * 0.5);
+    padding-inline: var(--n3);
+    border-radius: var(--n3);
+    font-size: 1.15em;
+    font-weight: bold;
+    width: fit-content;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.subject-pill::after {
+    content: "close";
+    font-family: 'material Symbols outlined';
 }
 
 /*First-time setup*/
@@ -155,22 +226,21 @@ button:active {
     top: 0;
     left: 0;
     z-index: 11;
-    max-width:none;
+    max-width: none;
     flex-direction: column-reverse;
     padding: var(--n1);
-    backdrop-filter: blur(15px);
 }
 
 .setup-sect {
-    padding: calc(var(--n1) * 2);
+    padding: var(--n1);
     height: 100%;
+    max-width: 1600px;
+    align-self: center;
     width: 100%;
     display: none;
-    justify-content: safe center;
     flex-direction: column;
-    gap: var(--n3);
-    background: var(--b2);
-    font-size: 1.5em;
+    gap: var(--n2);
+    font-size: 1.3em;
     scale: 0.98;
     opacity: 0;
     overflow-y: auto;
@@ -197,7 +267,10 @@ button:active {
     width: 100%;
     display: flex;
     gap: var(--n2);
+    padding-inline: var(--n1);
     z-index: 3;
+    max-width: 1600px;
+    align-self: center;
     align-items: center;
     justify-content: safe center;
 }
@@ -207,21 +280,19 @@ button:active {
     padding: 15px;
     color: var(--c1);
     flex: 1;
-    outline: none;
-    max-width: 1000px;
     height: 100%;
 
 }
 
-#prev-button {
-    border: 3px solid var(--c1);
-    background: transparent;
+button.disabled {
+    cursor: not-allowed;
+    pointer-events: none;
+    opacity: 0.6;
 }
 
-#next-button {
-    background: var(--c1);
-    color: var(--c2);
-    border: none;
+button.disabled:focus,
+button.disabled:focus-visible {
+    outline: none;
 }
 
 /*Loading screen*/
@@ -231,7 +302,7 @@ button:active {
     left: 0;
     padding: calc(var(--n1) * 3);
     z-index: 12;
-    background: var(--b3);
+    background-color: var(--b3);
     width: 100%;
     height: 100%;
     display: flex;
@@ -244,7 +315,7 @@ button:active {
 }
 
 #loading-screen.hidden {
-    opacity: 0;
+    opacity: 0.5;
     display: none;
 }
 
@@ -263,7 +334,7 @@ button:active {
 
 .script-cont {
     width: 100%;
-    background: var(--b1);
+    background-color: var(--b1);
     padding: var(--n2);
     border-radius: var(--n1);
     display: flex;
@@ -272,35 +343,18 @@ button:active {
 }
 
 .status {
-    animation: rotate 1s infinite linear;
-    border-radius: 50%;
-    aspect-ratio: 1/1;
-    width: 40px;
-    overflow: hidden;
-    border: 3px solid;
-    border-image-repeat: stretch;
-    border-right-color: transparent;
-    position: relative;
+    display: flex;
 }
 
-.status.complete {
-    border: none;
-    animation: none;
+.status::after {
+    font-family: 'material symbols outlined';
+    content: "schedule";
+    line-height: 1;
+    font-size: 2.2rem;
 }
 
 .status.complete::after {
-    font-family: 'material symbols outlined';
     content: "check";
-    position: absolute;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    font-size: 40px;
-    font-weight: bold;
 }
 
 
@@ -310,11 +364,11 @@ button:active {
 }
 
 /*Universal styling for popups*/
-.popup {
+.popup,
+.popup_ {
     display: none;
     flex-direction: column;
     gap: var(--n2);
-    box-shadow: 0px 0px 5px 5px var(--b1);
     overflow-y: auto;
     padding: var(--n1);
     position: fixed;
@@ -323,17 +377,38 @@ button:active {
     left: unset;
     top: 0;
     right: 0;
-    scale: 0.95;
+    scale: 0.98;
     z-index: 9;
     font-size: 1rem;
-    background: var(--b3);
-    width: calc(100vw);
-    height: calc(100dvh);
-    backdrop-filter: blur(10px) saturate(3);
+    line-height: 1.5;
+    background-color: var(--b3);
+    width: 100vw;
+    height: 100dvh;
+    backdrop-filter: blur(25px);
     overflow-y: auto;
     user-select: none;
     max-width: 800px;
     overflow-x: hidden;
+    box-shadow: 0px 0px 5px 5px var(--b4);
+}
+
+.popup.active,
+.popup_.active {
+    display: flex;
+    opacity: 1;
+    scale: 1;
+    filter: none;
+    overflow-y: auto;
+}
+
+@starting-style {
+
+    .popup.active,
+    .popup_.active {
+        opacity: 0;
+        scale: 0.98;
+    }
+
 }
 
 .popup-wrapper {
@@ -355,7 +430,7 @@ button:active {
     display: flex;
     width: 100%;
     flex-direction: column;
-    gap: calc(var(--n3) * 0.8);
+    gap: 10px;
     justify-content: center;
 }
 
@@ -367,35 +442,21 @@ button:active {
 }
 
 .pill-item {
-    background: var(--b1);
+    background-color: var(--b1);
     padding: var(--n2);
     border-radius: var(--n2);
     width: 100%;
-}
-
-.popup.active {
-    display: flex;
-    opacity: 1;
-    scale: 1;
-    filter: none;
-    overflow-y: auto;
-}
-
-@starting-style {
-    .popup.active {
-        opacity: 0;
-        scale: 0.95;
-    }
-
+    text-align: center;
 }
 
 .popup-item {
     display: flex;
+    line-height: 1.5;
     justify-content: safe center;
     align-items: safe center;
-    background: var(--b1);
+    background-color: var(--b1);
     padding: var(--n1);
-    border-radius: 20px;
+    border-radius: var(--n1);
     font-size: 1.2em;
     flex-direction: column;
     gap: var(--n2);
@@ -404,15 +465,20 @@ button:active {
     height: auto;
 }
 
+.popup-item:empty,
+.pill:empty {
+    display: none;
+}
+
 .popup-item.darker {
-    background: var(--b2);
+    background-color: var(--b2);
 }
 
 #loading-screen .popup-item {
     max-width: 700px;
     width: 100%;
     gap: var(--n2);
-    background: var(--b2);
+    background-color: var(--b2);
 }
 
 #updates .popup-item {
@@ -470,7 +536,7 @@ button:active {
 
 .nav-btn,
 .close-btn {
-    background: var(--b1);
+    background-color: var(--b1);
     height: 100%;
     aspect-ratio: 1/1;
     border-radius: var(--n2);
@@ -492,11 +558,14 @@ button:active {
     position: fixed;
     top: var(--n1);
     right: var(--n1);
-    background: none;
-    padding: 0;
+    background-color: var(--b1);
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    padding: calc(var(--n3) * 0.8);
+    font-weight: bold;
     width: fit-content;
     height: fit-content;
-    font-size: 3rem;
+    font-size: 2rem;
     outline: none;
 }
 
@@ -509,41 +578,52 @@ button:active {
 #alert-cont {
     z-index: 12;
     position: fixed;
-    display:none; 
+    display: none;
     top: 0;
-    left: 0;
+    left: 50%;
     width: 100%;
-    padding:var(--n2);
-    background-color:transparent;
-    flex-direction: column-reverse;
+    transform: translate(-50%);
+    padding: var(--n1);
+    background-color: transparent;
+    flex-direction: column;
     gap: var(--n2);
 
 }
+
 #alert-cont:has(.alert) {
-    display:flex;
+    display: flex;
+    height: 100%;
+    background: var(--b4);
 }
+
 .alert {
-    background: var(--b1);
-    outline: 4px solid var(--b2);
+    background-color: var(--b4);
     padding: var(--n2);
     border-radius: var(--n1);
     font-size: 1.4em;
     font-weight: bold;
+    user-select: none;
+    backdrop-filter: blur(10px) brightness(1.5);
     display: flex;
     gap: var(--n2);
     transition: 0.5s allow-discrete;
+    width: 100%;
     align-items: center;
+    align-self: center;
+    box-shadow: 0px 0px 5px 5px var(--b3);
 }
 
 @starting-style {
     .alert {
-        scale: 0.98;
+        scale: 0.99;
         opacity: 0;
+        width: 90%;
     }
 }
 
 .alert.disappear {
-    scale: 0.9;
+    scale: 0.99;
+    width: 90%;
     opacity: 0;
     animation: none;
 }
@@ -558,41 +638,25 @@ button:active {
     content: "warning";
 }
 
-.alert.warning {
-    outline: 4px solid rgb(111, 111, 5);
-}
-
 .alert.success::before {
     content: "check";
 }
 
-.alert.success {
-    outline: 4px solid rgb(31, 111, 5);
-}
+
 
 .alert.error::before {
     content: "error";
-}
-
-.alert.error {
-    outline: 4px solid rgb(111, 28, 5);
-
 }
 
 .alert.info::before {
     content: "info";
 }
 
-.alert.info {
-    outline: 4px solid rgb(5, 51, 111);
-}
-
 /*Themes*/
 #themes-popup {
     width: calc(100% - calc(var(--n1) * 2));
-    max-width: 500px;
+    max-width: 600px;
     height: 50dvh;
-    box-shadow: 0px 0px 5px 5px var(--b1);
     border-radius: var(--n1);
     margin-inline: var(--n1);
     top: calc(var(--nav) + var(--n1));
@@ -603,36 +667,15 @@ button:active {
     z-index: 8;
 }
 
-.title-small {
-    font-size: 1.3em;
-}
-
-.title-medium {
-    font-size: 2.5em;
-    font-weight: bold;
-}
-
-.title-large {
-    font-size: 3em;
-    font-weight: bold;
-}
-
-.no-bold {
-    font-weight: normal;
-}
-
-.dangerous::after {
-    content: "error";
-    font-family: 'material symbols outlined';
-    font-size: 1em;
-    font-weight: 100;
-
-}
-
-.title-medium.dangerous {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.button-color {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    height: calc(100% - var(--n2));
+    aspect-ratio: 1/1;
+    border-radius: var(--n2);
+    right: calc(var(--n2) / 2);
+    transform: translate(0, -50%);
 }
 
 .theme-btn {
@@ -642,7 +685,7 @@ button:active {
 }
 
 #selected-btn .button-color {
-    background: var(--b3) !important;
+    background-color: var(--b3) !important;
 }
 
 #selected-btn .button-color::after {
@@ -669,14 +712,14 @@ button:active {
     max-width: 1000px;
 }*/
 
-.settings-cont button {
+.popup-cont button {
     width: 100%;
-    background: var(--b1);
+    background-color: var(--b1);
     overflow: hidden;
 }
 
-.settings-cont {
-    background: var(--b2);
+.popup-cont {
+    background-color: var(--b2);
     display: flex;
     flex-direction: column;
     gap: var(--n2);
@@ -691,7 +734,7 @@ button:active {
     gap: var(--n2);
     width: 100%;
     font-size: 1.3em;
-    background: var(--b1);
+    background-color: var(--b1);
     padding: calc(var(--n1) * 0.75);
     border-radius: var(--n1);
     align-items: center;
@@ -714,7 +757,7 @@ button:active {
 
 .setting-toggle[type=checkbox] {
     appearance: none;
-    background: var(--b2);
+    background-color: var(--b2);
     width: 80px;
     height: 30px;
 
@@ -733,14 +776,14 @@ button:active {
 
 .setting-toggle::after {
     width: 50%;
-    background: var(--c1);
+    background-color: var(--c1);
     content: '';
 }
 
 .setting-toggle[type=checkbox]:checked:after {
     transform: translateX(100%);
     content: 'check';
-    background: rgb(49, 205, 49);
+    background-color: rgb(49, 205, 49);
     font-size: 25px;
     font-weight: bold;
 }
@@ -752,11 +795,28 @@ button:active {
     background-color: var(--b2);
     border-radius: var(--n1);
     display: flex;
+    overflow-x: hidden;
     gap: 20px;
+    position: relative;
     flex-direction: column;
 }
 
-.grid {
+#grid-cont::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    content: '';
+    height: 5px;
+    background: var(--c1);
+    animation: grow 20s forwards linear;
+}
+
+#grid-cont.inactive::after {
+    display: none;
+}
+
+.subject-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--n1);
@@ -768,14 +828,14 @@ button:active {
     scale: 1;
 }
 
-.grid.inactive {
+.subject-grid.inactive {
     display: none;
     opacity: 0;
     filter: blur(16px);
     scale: 0.97;
 }
 
-body.all-grids .grid.inactive {
+body.all-grids .subject-grid.inactive {
     display: grid;
     opacity: unset;
     scale: unset;
@@ -787,15 +847,21 @@ body.all-grids #grid-cont {
     max-height: unset;
 }
 
-body.all-grids {
+body.all-grids,
+body.grid-height {
+    height: auto;
+    max-height: unset;
+}
+
+body.grid-height .subject-grid {
     height: auto;
     max-height: unset;
 }
 
 @starting-style {
 
-    .grid.active,
-    .grid {
+    .subject-grid.active,
+    .subject-grid {
         opacity: 0;
         filter: blur(16px);
         scale: 0.97;
@@ -804,7 +870,7 @@ body.all-grids {
 
 /*Subjects*/
 .subject {
-    background-color: var(--b3);
+    background-color: var(--b1);
     height: 100%;
     width: 100%;
     flex-direction: column;
@@ -812,7 +878,7 @@ body.all-grids {
     border-radius: var(--n2);
     padding: var(--n1);
     position: relative;
-    color: white;
+    color: var(--c1);
     z-index: 1;
 
 }
@@ -832,20 +898,14 @@ body.all-grids {
 
 .subject::after {
     height: 100%;
-    background: var(--b4);
-    content: '';
-
-    top: 0;
-    left: 0;
-    z-index: 1;
-    backdrop-filter: blur(7px);
+    background-color: var(--b3);
     pointer-events: auto;
 }
 
 .subject::before {
     width: 0%;
     height: 5px;
-    background: white;
+    background-color: white;
     top: 50%;
     left: 0;
     transform: translate(0, -50%);
@@ -861,6 +921,10 @@ body.all-grids {
     opacity: 1;
     display: flex;
     width: 100%;
+}
+
+.subject:has(.subject-marker:checked) .subject-desc {
+    pointer-events: none;
 }
 
 @starting-style {
@@ -902,7 +966,7 @@ body.all-grids {
 }
 
 .subject-desc:empty {
-    background: rgba(0, 0, 0, 0.3);
+    background-color: rgba(0, 0, 0, 0.3);
     padding: 5px;
     padding-inline: 10px;
     border-radius: var(--n2);
@@ -910,7 +974,7 @@ body.all-grids {
 
 .subject-desc:hover,
 .subject-desc:focus-visible {
-    background: rgba(0, 0, 0, 0.5);
+    background-color: var(--b4);
     outline: none;
     padding: 5px;
     padding-inline: 10px;
@@ -918,21 +982,21 @@ body.all-grids {
 }
 
 .subject-desc:focus {
-    background: rgba(0, 0, 0, 0.9);
+    background-color: var(--b3);
 
 }
 
 .subject-marker {
     position: absolute;
-    top: var(--n2);
-    right: var(--n2);
-    border-radius: var(--n2);
-    width: calc(var(--n1) * 3);
+    top: var(--n1);
+    right: var(--n1);
+    border-radius: var(--n3);
+    width: calc(var(--n1) * 4);
     height: calc(var(--n1) * 2);
     appearance: none;
     transition: 0.3s;
     cursor: pointer;
-    background-color: var(--b3);
+    background-color: var(--b2);
     color: var(--c1);
     display: none;
     align-items: center;
@@ -947,7 +1011,7 @@ body.all-grids {
     content: 'check';
     font-family: 'Material Symbols outlined';
     color: inherit;
-    font-size: 1.7em;
+    font-size: 2em;
 }
 
 /*Media*/
@@ -958,7 +1022,11 @@ body.all-grids {
         --n3: 12px;
     }
 
-    .grid {
+    .setup-sect {
+        max-width: unset;
+    }
+
+    .subject-grid {
         grid-template-columns: repeat(1, 1fr);
         height: auto;
     }
@@ -977,10 +1045,6 @@ body.all-grids {
         flex-direction: column;
     }
 
-    .setup-sect {
-        padding: var(--n1);
-    }
-
     .setup-buttons {
         flex-direction: column;
     }
@@ -991,7 +1055,7 @@ body.all-grids {
     }
 
     #grid-cont,
-    .grid {
+    .subject-grid {
         font-size: 12px;
     }
 
@@ -1023,23 +1087,70 @@ body.all-grids {
         flex-direction: column;
         justify-content: center;
     }
+
+    .auto-grid {
+        display: flex;
+        flex-direction: column;
+    }
 }
 
 @media screen and (min-width:1000px) {
 
     html,
     body {
-        font-size: 17.25px;
+        font-size: 16px;
     }
 }
 
-/*Animation keyframes*/
-@keyframes rotate {
-    from {
-        rotate: 0deg;
+/*Animation*/
+@keyframes grow {
+    to {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .popup {
+        scale: 1;
+        filter: none;
     }
 
-    to {
-        rotate: 360deg;
+    .popup.active {
+        display: flex;
+        opacity: 1;
+        scale: 1;
+        filter: none;
+        overflow-y: auto;
+    }
+
+    button {
+        transition: 0s;
+    }
+
+    .alert {
+        width: 100%;
+        scale: 1;
+    }
+
+    .alert.disappear {
+        width: 100%;
+        scale: 1;
+    }
+
+    .setup-sect {
+        scale: 1;
+    }
+
+    @starting-style {
+        .popup.active {
+            opacity: 0;
+            scale: 1;
+        }
+
+        .setup-sect.active {
+            opacity: 0;
+            scale: 1;
+        }
+
     }
 }
