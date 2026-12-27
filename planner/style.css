@@ -567,7 +567,10 @@ button.disabled:focus-visible {
     right: var(--n1);
     background-color: var(--b1);
     aspect-ratio: 1/1;
-    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-weight: bold;
     height: 3rem;
     width: 3rem;
@@ -854,9 +857,11 @@ body.all-grids #grid-cont {
     height: auto;
     max-height: unset;
 }
+
 body.all-grids #grid-cont::after {
-    display:none;
+    display: none;
 }
+
 body.all-grids,
 body.grid-height {
     height: auto;
@@ -1103,8 +1108,9 @@ body.grid-height .subject-grid {
         display: flex;
         flex-direction: column;
     }
+
     #school-name {
-        display:none;
+        display: none;
     }
 }
 
@@ -1154,6 +1160,7 @@ body.grid-height .subject-grid {
     .setup-sect {
         scale: 1;
     }
+
     @starting-style {
         .popup.active {
             opacity: 0;
