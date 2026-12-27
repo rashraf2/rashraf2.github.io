@@ -3,7 +3,7 @@
 
 <head>
     <link rel="stylesheet" href="../transitions.css">
-    <link rel="stylesheet" href="style.css?v=2.022_release">
+    <link rel="stylesheet" href="style.css?v=2.0222_release">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -26,6 +26,10 @@
             <div id="user-load-info">
                 <h1 id="load-title">Welcome Back!</h1>
                 <h2 id="load-desc"></h2>
+            </div>
+            <div class="script-cont">
+                <h1 class="script">Load subjects</h1>
+                <div class="status"></div>
             </div>
             <div class="script-cont">
                 <h1 class="script">Check for saved settings</h1>
@@ -73,6 +77,13 @@
         </div>
         <div class="setup-sect ignore">
             <div class="title-cont">
+                <h1 class="popup-title">School Name</h1>
+                <h2 class="title-small">Shows up beside the logo. This one can be skipped</h2>
+            </div>
+            <input type="text" id="school-input" placeholder="School name">
+        </div>
+        <div class="setup-sect ignore">
+            <div class="title-cont">
                 <h1 class="popup-title">Subjects</h1>
                 <h2 class="title-small">Add as many as you want! Most people usually need around five or six. Most
                     large-screen devices
@@ -108,7 +119,8 @@
         </div>
     </div>
     <nav id="nav">
-        <div id="logo-cont"><img id="logo" class="pri_img" src="logo_white2.png">
+        <div id="logo-cont"><img id="logo" class="pri_img" src="logo_white2.png"><span
+                id="school-name">Loading...</span>
         </div>
         <div id="icon-tray">
             <button class="nav-btn" aria-label="Account" onclick="togglePopup('accounts', 'active'
@@ -146,11 +158,11 @@
             </div>
             <div class="setting">
                 <h1 class="setting-title">List subjects</h1><input class="setting-toggle" type="checkbox"
-                    onclick="toggleValues('body', '', 'height:auto');toggleValues('class', 'grid', 'grid-template-columns:repeat(1, 1fr)');">
+                    onclick="toggleValues('body', '', 'height:auto');toggleValues('class', 'subject-grid', 'grid-template-columns:repeat(1, 1fr)');">
             </div>
             <div class="setting">
                 <h1 class="setting-title">Tightly packed grid</h1><input class="setting-toggle" type="checkbox"
-                    onclick="toggleValues('class', 'grid', 'gap:var(--n3)');toggleValues('id', 'grid-cont', 'padding:var(--n3)')">
+                    onclick="toggleValues('class', 'subject-grid', 'gap:var(--n3)');toggleValues('id', 'grid-cont', 'padding:var(--n3)');toggleValues('id', 'grid-cont', 'gap:var(--n3)')">
             </div>
 
             <div class="setting">
@@ -196,6 +208,7 @@
                 <h1 class="title-medium dangerous">Data deletion</h1>
                 <h2 class="title-small">Use with caution - deletion is irriversable. Refresh to apply.</h2>
             </div>
+            <button onclick="removeStorage('schoolName'); removeStorage('setup')">Delete School / Class Name</button>
             <button onclick="removeStorage('subjects')">Delete Subject Text</button>
             <button onclick="removeStorage('subjectNames'); removeStorage('setup');removeStorage('checkboxes')">Delete
                 All Subject Data</button>
@@ -363,6 +376,6 @@
             setup</button>
     </div>
 </body>
-<script src='script.js?v=2.022_release'></script>
+<script src='script.js?v=2.0222_release'></script>
 
 </html>

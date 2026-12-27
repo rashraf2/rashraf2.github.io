@@ -25,7 +25,13 @@ currentDay = currentDay.getDate();
 const strArray = ['Hello', 'Nice day to do homework', 'Good day', 'You\'re back', 'Time to study', 'Make sure you have your planner', 'Great to see you again', 'Welcome back'];
 window.onload = async function () {
     let errors = 0;
-    await loadSubjects();
+    try {
+        await loadSubjects();
+        updateCounters();
+    } catch (error) {
+        errors += 1;
+        alert('error', 'Can\'t fetch subject names.');
+    }
     try {
         await userFunct();
         updateCounters();
@@ -52,7 +58,7 @@ window.onload = async function () {
         await checkboxFunct();
         updateCounters();
     } catch (error) {
-        alert('error', 'Cannot load data for subjects.');
+        alert('error', 'Cannot load checkbox data.');
         errors += 1;
     }
     try {
@@ -154,22 +160,23 @@ function finishedLoading() {
     }
 }
 async function setup(action) {
-    if (setup_interfaces[setup_screen].querySelectorAll("input").length > 0 && !(setup_interfaces[setup_screen].classList.contains('ignore'))) {
-        for (i = 0; i < setup_interfaces[setup_screen].querySelectorAll("input").length; i++) {
-            if (setup_interfaces[setup_screen].querySelectorAll("input")[i].value === '') {
-                alert('warning', 'One or more input fields is empty. Fill all fields and try again.')
+    if (action === 'next') {
+        if (setup_interfaces[setup_screen].querySelectorAll("input").length > 0 && !(setup_interfaces[setup_screen].classList.contains('ignore'))) {
+            for (i = 0; i < setup_interfaces[setup_screen].querySelectorAll("input").length; i++) {
+                if (setup_interfaces[setup_screen].querySelectorAll("input")[i].value === '') {
+                    alert('warning', 'One or more input fields is empty. Fill all fields and try again.')
+                    return;
+                }
+            }
+        }
+        if (setup_interfaces[setup_screen].querySelectorAll(".flex-list").length > 0) {
+
+            if (setup_interfaces[setup_screen].querySelectorAll(".subject-pill").length < 5) {
+                alert('warning', 'Please add at least 5 items.');
                 return;
             }
         }
-    }
-    if (setup_interfaces[setup_screen].querySelectorAll(".flex-list").length > 0) {
-
-        if (setup_interfaces[setup_screen].querySelectorAll(".subject-pill").length < 5) {
-            alert('warning', 'Please add at least 5 items.');
-            return;
-        }
-    }
-    if (action === 'next') {
+        /*End broken input checks*/
         if (setup_screen <= setup_interfaces.length - 2) {
             document.getElementById("next-button").classList.add("disabled");
             setup_interfaces[setup_screen].classList.remove('active');
@@ -207,6 +214,9 @@ async function setup(action) {
         }
         if (pass(localStorage.getItem('pages')) !== true) {
             localStorage.setItem('pages', 0);
+        }
+        if (pass(localStorage.getItem('schoolName')) !== true) {
+            localStorage.setItem('schoolName', document.getElementById("school-input").value || '');
         }
         let subjectNames = [];
         for (i = 0; i < document.querySelectorAll('.subject-page').length; i++) {
@@ -251,6 +261,11 @@ async function initializeData() {
         username = (localStorage.getItem('username'));
     } else {
         username = 'Guest';
+    }
+    if (pass(localStorage.getItem('schoolName')) === true) {
+        schoolName = localStorage.getItem("schoolName");
+    } else {
+        schoolName = '';
     }
     if (pass(localStorage.getItem('points')) === true) {
         points = Number(localStorage.getItem("points"));
@@ -341,7 +356,7 @@ async function userFunct() {
     document.getElementById('points').innerHTML = points + ' points | Level ' + Math.floor(points / 6);
     document.getElementById('user-progress').style.width = ((points / 6) - Math.floor(points / 6)) * 100 + '%';
     document.getElementById('username').innerHTML = username;
-
+    document.getElementById('school-name').innerHTML = schoolName;
     let greeting = Math.floor(Math.random() * strArray.length + 0);
     document.getElementById('load-desc').innerHTML = strArray[greeting] + ', ' + (localStorage.getItem('username') || 'Guest') + '!';
 }

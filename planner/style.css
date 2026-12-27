@@ -127,7 +127,7 @@ button.small {
 input {
     padding: var(--n2);
     background-color: var(--b1);
-    border-radius: var(--n1);
+    border-radius: var(--n2);
     color: var(--c1);
     border: none;
     font-size: 1.5em;
@@ -827,7 +827,7 @@ button.disabled:focus-visible {
     opacity: 0;
     filter: blur(16px);
     scale: 0.97;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
     gap: var(--n1);
     min-height: 100%;
     transition: 0.3s allow-discrete;
@@ -854,7 +854,9 @@ body.all-grids #grid-cont {
     height: auto;
     max-height: unset;
 }
-
+body.all-grids #grid-cont::after {
+    display:none;
+}
 body.all-grids,
 body.grid-height {
     height: auto;
