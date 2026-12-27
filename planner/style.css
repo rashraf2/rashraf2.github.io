@@ -315,7 +315,9 @@ button.disabled:focus-visible {
 }
 
 #loading-screen.hidden {
-    opacity: 0.5;
+    opacity: 0;
+    filter:blur(5px);
+    scale:1.1;
     display: none;
 }
 
@@ -902,7 +904,7 @@ body.grid-height .subject-grid {
 
 .subject::after {
     height: 100%;
-    background-color: var(--b4);
+    background-color: var(--b3);
     pointer-events: auto;
 }
 
