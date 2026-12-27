@@ -567,9 +567,9 @@ button.disabled:focus-visible {
     background-color: var(--b1);
     aspect-ratio: 1/1;
     border-radius: 50%;
-    padding: calc(var(--n3) * 0.8);
     font-weight: bold;
-    height: fit-content;
+    height: 3rem;
+    width:3rem;
     font-size: 2rem;
     outline-color: transparent;
 }
