@@ -1,8 +1,8 @@
 :root {
-    --b3: hsl(0, 0%, 26%);
-    --b2: hsl(0, 0%, 30%);
-    --b1: hsl(0, 0%, 35%);
-    --b4: hsl(0, 0%, 26%, 0.5);
+    --b3: hsl(0, 0%, 18%);
+    --b2: hsl(0, 0%, 21%);
+    --b1: hsl(0, 0%, 25%);
+    --b4: hsl(0, 0%, 35%, 0.5);
     --c1: white;
     --c2: black;
     --n1: 24px;
@@ -902,7 +902,7 @@ body.grid-height .subject-grid {
 
 .subject::after {
     height: 100%;
-    background-color: var(--b3);
+    background-color: var(--b4);
     pointer-events: auto;
 }
 

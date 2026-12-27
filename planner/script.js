@@ -363,7 +363,7 @@ function useTheme(selection) {
     document.documentElement.style.setProperty('--b1', 'hsl(' + theme[0] + ',' + theme[1] + ',' + theme2 + '%' + ')');
     document.documentElement.style.setProperty('--b2', 'hsl(' + theme[0] + ',' + theme[1] + ',' + theme3 + '%' + ')');
     document.documentElement.style.setProperty('--b3', 'hsl(' + theme[0] + ',' + theme[1] + ',' + (theme3 - 3) + '%' + ')');
-    document.documentElement.style.setProperty('--b4', 'hsla(' + theme[0] + ',' + theme[1] + ',' + (theme3 - 3) + '%' + ',' + '0.5' + ')');
+    document.documentElement.style.setProperty('--b4', 'hsla(' + theme[0] + ',' + theme[1] + ',' + (theme2) + '%' + ',' + '0.5' + ')');
     if (document.getElementById("selected-btn")) {
         document.getElementById("selected-btn").removeAttribute('id');
     }
