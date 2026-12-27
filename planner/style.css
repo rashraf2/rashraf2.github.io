@@ -316,8 +316,8 @@ button.disabled:focus-visible {
 
 #loading-screen.hidden {
     opacity: 0;
-    filter:blur(10px);
-    scale:1.1;
+    filter: blur(10px);
+    scale: 1.1;
     display: none;
 }
 
@@ -447,9 +447,9 @@ button.disabled:focus-visible {
     background-color: var(--b1);
     padding: var(--n2);
     border-radius: var(--n2);
-    display:flex;
+    display: flex;
     flex-direction: column;
-    gap:5px;
+    gap: 5px;
     width: 100%;
     text-align: center;
 }
@@ -459,6 +459,7 @@ button.disabled:focus-visible {
     line-height: 1.5;
     justify-content: safe center;
     align-items: safe center;
+    user-select: none;
     background-color: var(--b1);
     padding: var(--n1);
     border-radius: var(--n1);
@@ -504,7 +505,7 @@ button.disabled:focus-visible {
     height: var(--nav);
     width: 100%;
     padding: 14px;
-    padding-inline:var(--n1);
+    padding-inline: var(--n1);
     display: flex;
     justify-content: space-between;
     user-select: none;
@@ -569,7 +570,7 @@ button.disabled:focus-visible {
     border-radius: 50%;
     font-weight: bold;
     height: 3rem;
-    width:3rem;
+    width: 3rem;
     font-size: 2rem;
     outline-color: transparent;
 }
@@ -763,7 +764,6 @@ button.disabled:focus-visible {
     appearance: none;
     background-color: var(--b2);
     width: 80px;
-    outline: 4px solid transparent;
     height: 30px;
 
 }
@@ -823,25 +823,27 @@ button.disabled:focus-visible {
 }
 
 .subject-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--n1);
-    min-height: 100%;
-    transition: 0.3s allow-discrete;
-    opacity: 1;
-    font-size: 0.85em;
-    filter: none;
-    scale: 1;
-}
-
-.subject-grid.inactive {
     display: none;
     opacity: 0;
     filter: blur(16px);
     scale: 0.97;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--n1);
+    min-height: 100%;
+    transition: 0.3s allow-discrete;
+    opacity: 0;
+    font-size: 0.85em;
+    scale: 0.97;
 }
 
-body.all-grids .subject-grid.inactive {
+.subject-grid.active {
+    display: grid;
+    opacity: 1;
+    filter: none;
+    scale: 1;
+}
+
+body.all-grids .subject-grid {
     display: grid;
     opacity: unset;
     scale: unset;

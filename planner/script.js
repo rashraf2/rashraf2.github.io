@@ -416,15 +416,17 @@ function toggleValues(identifier, targetElement, changedValue) {
 }
 async function scrollGrids() {
     document.getElementById("grid-cont").classList.add("inactive");
-    grids[counter].classList.add('inactive');
+    grids[counter].classList.remove('active');
+    console.log(counter);
     await wait(300);
     if (counter === (grids.length - 1)) {
-        grids[0].classList.remove('inactive');
+        grids[0].classList.add('active');
         counter = 0;
     } else {
-        grids[counter + 1].classList.remove('inactive');
+        grids[counter + 1].classList.add('active');
+        grids[counter].classList.remove('active');
+        counter += 1;
     }
-    counter += 1;
     document.getElementById("grid-cont").classList.remove("inactive");
     scrollTime = setTimeout(scrollGrids, 20000);
 }
@@ -496,11 +498,14 @@ function loadSubjects() {
     }
     if (document.getElementById("grid-cont").querySelectorAll(".subject-grid").length > 1) {
         document.getElementById("grid-cont").classList.remove("inactive");
-        document.getElementById("grid-cont").querySelectorAll(".subject-grid")[Number(document.getElementById("grid-cont").querySelectorAll(".subject-grid").length - 1)].classList.add("inactive");
         grids = document.querySelectorAll('.subject-grid');
+        grids[0].classList.add("active");
         scrollTime = setTimeout(scrollGrids, 20000);
     } else {
         document.getElementById("grid-cont").classList.add("inactive");
+        if (document.getElementById("grid-cont").querySelectorAll(".subject-grid").length === 1) {
+            document.querySelectorAll('.subject-grid')[0].classList.add("active");
+        }
     }
     let savedSubjects = JSON.parse(localStorage.getItem("subjects"));
     if (pass(localStorage.getItem('subjects')) == true) {
