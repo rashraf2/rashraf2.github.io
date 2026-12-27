@@ -3,7 +3,7 @@
 
 <head>
     <link rel="stylesheet" href="../transitions.css">
-    <link rel="stylesheet" href="style.css?v=2.01_release">
+    <link rel="stylesheet" href="style.css?v=2.02_release">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -74,7 +74,8 @@
         <div class="setup-sect ignore">
             <div class="title-cont">
                 <h1 class="popup-title">Subjects</h1>
-                <h2 class="title-small">Add as many as you want! Most people usually need around five or six. Most large-screen devices
+                <h2 class="title-small">Add as many as you want! Most people usually need around five or six. Most
+                    large-screen devices
                     can only show up to 8 on screen at a time.
                 </h2>
             </div>
@@ -83,7 +84,8 @@
                 <div class="popup-cont subject-page"><button onclick="this.parentElement.remove()"
                         class="small disabled" disabled aria-disabled="true">Delete
                         Page</button><input class="subject-input"><button class="small"
-                        onclick="customSubjects('add',this.parentElement.querySelector('.flex-list'))">Add subject</button>
+                        onclick="customSubjects('add',this.parentElement.querySelector('.flex-list'))">Add
+                        subject</button>
                     <div class="flex-list"></div>
                 </div>
             </div>
@@ -195,7 +197,8 @@
                 <h2 class="title-small">Use with caution - deletion is irriversable. Refresh to apply.</h2>
             </div>
             <button onclick="removeStorage('subjects')">Delete Subject Text</button>
-            <button onclick="removeStorage('subjectNames'); removeStorage('setup');removeStorage('checkboxes')">Delete All Subject Data</button>
+            <button onclick="removeStorage('subjectNames'); removeStorage('setup');removeStorage('checkboxes')">Delete
+                All Subject Data</button>
             <button onclick="removeStorage('username'); removeStorage('setup')">Delete Username</button>
             <button onclick="removeStorage('points');removeStorage('checkedSubjects')">Delete Points</button>
             <button onclick="removeStorage('checkboxes')">Delete Checkbox Data</button>
@@ -354,9 +357,12 @@
     </div>
     <div id="grid-cont">
         <h1 class="title-medium">No subjects found</h1>
-        <button onclick="localStorage.removeItem('setup');window.location.reload()" style="font-size:1.5rem">Restart setup</button>
+        <h2 class="title-small">No worries! You're likely seeing this because you were still on an older version of
+            Planner. Hit the button below and you'll get back to the app in no time!</h2>
+        <button onclick="localStorage.removeItem('setup');window.location.reload()" style="font-size:1.5rem">Restart
+            setup</button>
     </div>
 </body>
-<script src='script.js?v=2.0_release'></script>
+<script src='script.js?v=2.01_release'></script>
 
 </html>

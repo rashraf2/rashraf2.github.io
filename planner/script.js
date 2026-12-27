@@ -495,6 +495,7 @@ function loadSubjects() {
         }
     }
     if (document.getElementById("grid-cont").querySelectorAll(".subject-grid").length > 1) {
+        document.getElementById("grid-cont").classList.remove("inactive");
         document.getElementById("grid-cont").querySelectorAll(".subject-grid")[Number(document.getElementById("grid-cont").querySelectorAll(".subject-grid").length - 1)].classList.add("inactive");
         grids = document.querySelectorAll('.subject-grid');
         scrollTime = setTimeout(scrollGrids, 20000);
