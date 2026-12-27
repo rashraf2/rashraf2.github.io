@@ -1103,6 +1103,9 @@ body.grid-height .subject-grid {
         display: flex;
         flex-direction: column;
     }
+    #school-name {
+        display:none;
+    }
 }
 
 @media screen and (min-width:1000px) {
@@ -1151,7 +1154,6 @@ body.grid-height .subject-grid {
     .setup-sect {
         scale: 1;
     }
-
     @starting-style {
         .popup.active {
             opacity: 0;
