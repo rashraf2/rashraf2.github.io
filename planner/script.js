@@ -118,8 +118,9 @@ function alert(type, info, duration) {
 function togglePopup(param1, param2, disabled) {
     if (param1 === 'body') {
         document.body.classList.toggle(param2);
+    } else {
+        document.getElementById(param1).classList.toggle(param2);
     }
-    document.getElementById(param1).classList.toggle(param2);
 }
 async function wait(ms) {
     await new Promise(waited => setTimeout(waited, ms));
@@ -359,6 +360,7 @@ async function userFunct() {
     document.getElementById('user-progress').style.width = ((points / 6) - Math.floor(points / 6)) * 100 + '%';
     document.getElementById('username').innerHTML = username;
     if (schoolName !== '') {
+        console.log(schoolName);
         document.getElementById('space-name').innerHTML = schoolName;
     }
     else {

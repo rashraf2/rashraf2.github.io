@@ -340,8 +340,8 @@ button.disabled:focus-visible {
 
 #script-list {
     font-size: 1.2em;
-    text-align:center;
-    max-width:800px;
+    text-align: center;
+    max-width: 800px;
 }
 
 .script-cont {
@@ -516,6 +516,7 @@ button.disabled:focus-visible {
 #logo-text {
     height: 100%;
     display: flex;
+    justify-content: center;
     white-space: nowrap;
     flex-direction: column;
     overflow: hidden;
@@ -823,9 +824,11 @@ button.disabled:focus-visible {
     position: relative;
     flex-direction: column;
 }
+
 #grid-cont:not(:has(.subject)) {
-    display:none;
+    display: none;
 }
+
 #grid-cont::after {
     position: absolute;
     top: 0;
