@@ -240,7 +240,7 @@ async function setupCheck() {
         document.querySelectorAll(".setup-sect")[2].remove();
     }
     if (pass(localStorage.getItem('subjectNames') === true)) {
-        document.querySelectorAll(".setup-sect")[3].remove();
+        document.querySelectorAll(".setup-sect")[4].remove();
     }
     if (localStorage.getItem('setup') !== '1') {
         document.getElementById('setup').classList.add("active");
