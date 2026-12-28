@@ -73,11 +73,12 @@ window.onload = async function () {
     }
     await wait(1500);
     for (i = 0; i < document.querySelectorAll(".close-btn").length; i++) {
-        document.querySelectorAll(".close-btn")[i].addEventListener('click', tabIndexer());
+        document.querySelectorAll(".close-btn")[i].addEventListener('click', tabIndexer);
     }
     for (i = 0; i < document.querySelectorAll(".nav-btn").length; i++) {
-        document.querySelectorAll(".nav-btn")[i].addEventListener('click', tabIndexer());
+        document.querySelectorAll(".nav-btn")[i].addEventListener('click', tabIndexer);
     }
+    tabIndexer();
     finishedLoading();
 }
 function tabIndexer() {
@@ -95,7 +96,7 @@ function tabIndexer() {
             document.querySelectorAll(".nav-btn")[i].setAttribute('tabindex', '1');
         }
         for (i = 0; i < document.querySelectorAll(".subject-desc").length; i++) {
-            document.querySelectorAll(".subject-desc")[i].setAttribute('tabindex', '1');
+            document.querySelectorAll(".subject-desc")[i].setAttribute('tabindex', '2');
         }
     }
 }
@@ -227,13 +228,14 @@ async function setup(action) {
         userFunct();
         loadSubjects();
         grids = document.querySelectorAll('.subject-grid');
+        tabIndexer();
     }
 }
 async function setupCheck() {
     if (pass(localStorage.getItem('username')) == true) {
         document.querySelectorAll(".setup-sect")[1].remove();
     }
-    if (pass(localStorage.getItem('school-name')) === true) {
+    if (pass(localStorage.getItem('space-name')) === true) {
         document.querySelectorAll(".setup-sect")[2].remove();
     }
     if (pass(localStorage.getItem('subjectNames') === true)) {
@@ -356,7 +358,7 @@ async function userFunct() {
     document.getElementById('points').innerHTML = points + ' points | Level ' + Math.floor(points / 6);
     document.getElementById('user-progress').style.width = ((points / 6) - Math.floor(points / 6)) * 100 + '%';
     document.getElementById('username').innerHTML = username;
-    document.getElementById('school-name').innerHTML = schoolName;
+    document.getElementById('space-name').innerHTML = schoolName;
     let greeting = Math.floor(Math.random() * strArray.length + 0);
     document.getElementById('load-desc').innerHTML = strArray[greeting] + ', ' + (localStorage.getItem('username') || 'Guest') + '!';
 }
@@ -368,7 +370,7 @@ function useTheme(selection) {
     theme = theme.replace('hsl', '');
     theme = theme.split(',');
     theme2 = theme[2].replace('%', '');
-    theme3 = Number(theme2) - 3;
+    theme3 = Number(theme2) - 4;
     if (theme3 < 0) {
         theme3 = 0;
     }
@@ -447,7 +449,7 @@ async function scrollGrids() {
 }
 function removeStorage(name) {
     localStorage.removeItem(name);
-    alert('success', 'Removed \'' + name + '\'');
+    alert('success', 'Removed an item from local storage');
 }
 function feedbackLink() {
     let fullLink = "https://docs.google.com/forms/d/e/1FAIpQLScq-h3NGTolFl5qq2NEcNcFDhR_WuW4CI4Y6C3UhDdh5oyBCQ/viewform?usp=pp_url&entry.846208872=" + document.getElementById("feedback_name").value + '&entry.1481142380=' + document.getElementById("feedback_email").value;

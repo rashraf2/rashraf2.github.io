@@ -521,7 +521,7 @@ button.disabled:focus-visible {
     width: fit-content;
 }
 
-#school-name {
+#space-name {
     font-weight: normal;
     font-size: 0.75em;
     overflow: hidden;
@@ -531,7 +531,7 @@ button.disabled:focus-visible {
 
 }
 
-#school-name:only-child {
+#space-name:only-child {
     display: none;
 }
 
