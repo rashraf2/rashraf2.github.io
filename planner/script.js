@@ -155,8 +155,8 @@ async function setup(action) {
         }
         if (setup_interfaces[setup_screen].querySelectorAll(".flex-list").length > 0) {
 
-            if (setup_interfaces[setup_screen].querySelectorAll(".subject-pill").length < 5) {
-                alert('warning', 'Please add at least 5 items.');
+            if (setup_interfaces[setup_screen].querySelectorAll(".subject-pill").length < 2) {
+                alert('warning', 'Please add at least 2 items.');
                 return;
             }
         }
