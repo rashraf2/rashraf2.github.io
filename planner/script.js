@@ -167,11 +167,11 @@ async function setup(action) {
             setup_interfaces[setup_screen].classList.remove('active');
             setup_screen += 1;
             document.getElementById("prev-button").classList.remove("disabled");
-            document.getElementById("prev-button").setAttribute('tabindex', '1');
+            document.getElementById("prev-button").setAttribute('tabindex', '2');
             await wait(300);
             if (!(setup_screen >= setup_interfaces.length - 1)) {
                 document.getElementById("next-button").classList.remove("disabled");
-                document.getElementById("next-button").setAttribute('tabindex', '1');
+                document.getElementById("next-button").setAttribute('tabindex', '2');
             }
             setup_interfaces[setup_screen].classList.add('active');
         }
@@ -186,11 +186,11 @@ async function setup(action) {
             await wait(300);
             if (!setup_screen < 1) {
                 document.getElementById("prev-button").classList.remove("disabled");
-                document.getElementById("prev-button").setAttribute('tabindex', '1');
+                document.getElementById("prev-button").setAttribute('tabindex', '2');
             }
             setup_interfaces[setup_screen].classList.add('active');
             document.getElementById("next-button").classList.remove("disabled");
-            document.getElementById("next-button").setAttribute('tabindex', '1');
+            document.getElementById("next-button").setAttribute('tabindex', '2');
         }
     }
     if (action === 'done') {
