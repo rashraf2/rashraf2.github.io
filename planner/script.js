@@ -22,7 +22,7 @@ let checkedSubjects = [0, 0, 0, 0, 0, 0];
 let parsedCheckboxes = [];
 let currentDay = new Date();
 currentDay = currentDay.getDate();
-const strArray = ['Hello', 'You\'re back', 'Time to study','Great to see you again', 'Welcome back'];
+const strArray = ['Hello', 'You\'re back', 'Time to study', 'Great to see you again', 'Welcome back'];
 window.onload = async function () {
     let errors = 0;
     try {
@@ -358,7 +358,12 @@ async function userFunct() {
     document.getElementById('points').innerHTML = points + ' points | Level ' + Math.floor(points / 6);
     document.getElementById('user-progress').style.width = ((points / 6) - Math.floor(points / 6)) * 100 + '%';
     document.getElementById('username').innerHTML = username;
-    document.getElementById('space-name').innerHTML = schoolName;
+    if (schoolName !== '') {
+        document.getElementById('space-name').innerHTML = schoolName;
+    }
+    else {
+        document.getElementById('space-name').remove();
+    }
     let greeting = Math.floor(Math.random() * strArray.length + 0);
     document.getElementById('load-desc').innerHTML = strArray[greeting] + ', ' + (localStorage.getItem('username') || 'Guest') + '!';
 }
