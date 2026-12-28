@@ -440,7 +440,7 @@ async function scrollGrids() {
     document.getElementById("grid-cont").classList.add("inactive");
     grids[counter].classList.remove('active');
 
-    await wait(600);
+    await wait(300);
     if (counter === (grids.length - 1)) {
         grids[0].classList.add('active');
         counter = 0;
