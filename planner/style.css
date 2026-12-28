@@ -140,8 +140,6 @@ input {
 
 input::placeholder {
     color: rgb(160, 160, 160);
-    overflow:hidden;
-    text-overflow: ellipsis;
 }
 
 input:focus-visible {
@@ -349,7 +347,8 @@ button.disabled:focus-visible {
 .script-cont {
     width: 100%;
     background-color: var(--b1);
-    padding: var(--n2);
+    padding: var(--n3);
+    padding-inline:var(--n2);
     border-radius: var(--n1);
     display: flex;
     justify-content: space-between;
@@ -572,6 +571,7 @@ button.disabled:focus-visible {
     top: var(--n1);
     right: var(--n1);
     background-color: var(--b1);
+    aspect-ratio: 1/1;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -1145,7 +1145,7 @@ body.grid-height .subject-grid {
 
     html,
     body {
-        font-size: 16px;
+        font-size: 17px;
     }
 }
 
