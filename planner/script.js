@@ -510,7 +510,7 @@ function loadSubjects() {
                 subjectInput.setAttribute("type", 'checkbox');
                 subjectTitle.className = "subject-title";
                 subjectDesc.className = "subject-desc";
-                subjectDesc.setAttribute("contenteditable", 'true');
+                subjectDesc.setAttribute("contenteditable", 'plaintext-only');
                 newSubject.className = "subject";
                 subjectGrid.appendChild(newSubject);
                 subjectTitle.innerHTML = parsedSubjects[i][j];

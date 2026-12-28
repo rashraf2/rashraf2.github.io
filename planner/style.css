@@ -120,7 +120,7 @@ a {
     border-radius: var(--n2);
     padding: var(--n2);
     padding-inline: var(--n1);
-    outline: 4px solid transparent;
+    outline: 3.5px solid transparent;
 
 }
 
@@ -143,7 +143,7 @@ input::placeholder {
 }
 
 input:focus-visible {
-    outline: 4px solid var(--c1);
+    outline: 3.5px solid var(--c1);
 }
 
 button:hover,
@@ -151,7 +151,7 @@ button:focus-visible,
 a:hover,
 a:focus-visible {
 
-    outline: 4px solid var(--c1);
+    outline: 3.5px solid var(--c1);
 }
 
 button:active {
@@ -716,7 +716,7 @@ button.disabled:focus-visible {
 
 #selected-btn {
     pointer-events: none;
-    outline: 4px solid;
+    outline: 3.5px solid;
 }
 
 /*Settings (embedded in <nav>)
@@ -769,7 +769,7 @@ button.disabled:focus-visible {
     position: relative;
     overflow: hidden;
     cursor: pointer;
-    outline: 4px solid transparent;
+    outline: 3.5px solid transparent;
 }
 
 .setting-toggle::before,
@@ -919,7 +919,7 @@ body.grid-height .subject-grid {
     overflow-x: hidden;
     border-radius: var(--n2);
     padding: var(--n1);
-    outline: 4px solid transparent;
+    outline: 3.5px solid transparent;
     position: relative;
     color: var(--c1);
     z-index: 1;
@@ -1004,34 +1004,29 @@ body.grid-height .subject-grid {
     font-size: 2.5rem;
     word-wrap: break-word;
     max-width: 100%;
-    transition: 0.3s;
-
-}
-
-.subject-desc:empty {
-    background-color: rgba(0, 0, 0, 0.3);
-    padding: 5px;
-    padding-inline: 10px;
+    transition: 0.3s padding, 0.3s background-color;
     border-radius: var(--n2);
 }
 
+.subject-desc:empty,
 .subject-desc:hover {
-    background-color: var(--b3);
+    background-color: var(--b2);
     padding: 5px;
     padding-inline: 10px;
 }
 
 .subject-desc:focus-visible {
-    background-color: var(--b4);
+    background-color: var(--b3);
     padding: 5px;
     padding-inline: 10px;
-    border-radius: var(--n2);
-    outline: 4px solid;
+    outline: 3.5px solid;
 }
 
 .subject-desc:focus {
     background-color: var(--b3);
-
+    padding: 5px;
+    padding-inline: 10px;
+    outline-color: transparent;
 }
 
 .subject-marker {
