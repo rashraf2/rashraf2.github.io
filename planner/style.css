@@ -140,6 +140,8 @@ input {
 
 input::placeholder {
     color: rgb(160, 160, 160);
+    overflow:hidden;
+    text-overflow: ellipsis;
 }
 
 input:focus-visible {
@@ -570,7 +572,6 @@ button.disabled:focus-visible {
     top: var(--n1);
     right: var(--n1);
     background-color: var(--b1);
-    aspect-ratio: 1/1;
     overflow: hidden;
     display: flex;
     align-items: center;
