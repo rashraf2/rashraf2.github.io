@@ -849,7 +849,7 @@ button.disabled:focus-visible {
     opacity: 0;
     filter: blur(16px);
     scale: 0.97;
-    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(550px, 1fr));
     gap: var(--n1);
     min-height: 100%;
     transition: 0.3s allow-discrete;
