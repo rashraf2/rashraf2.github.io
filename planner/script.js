@@ -13,16 +13,16 @@ let counter = 0;
 let setup_screen = 0;
 let username;
 let subject_action;
+let setup_interfaces;
 let scrollTime;
 let checkboxes;
-let setup_interfaces = document.querySelectorAll('.setup-sect');
 let pages = 0;
 let subjectContainer = document.getElementById("subject-datalist");
 let checkedSubjects = [0, 0, 0, 0, 0, 0];
 let parsedCheckboxes = [];
 let currentDay = new Date();
 currentDay = currentDay.getDate();
-const strArray = ['Hello', 'Nice day to do homework', 'Good day', 'You\'re back', 'Time to study', 'Make sure you have your planner', 'Great to see you again', 'Welcome back'];
+const strArray = ['Hello', 'You\'re back', 'Time to study','Great to see you again', 'Welcome back'];
 window.onload = async function () {
     let errors = 0;
     try {
@@ -40,7 +40,6 @@ window.onload = async function () {
         alert('error', 'Can\'t fetch user info.');
     }
     try {
-        await wait(300);
         await themeFunct();
         updateCounters();
     } catch (error) {
@@ -52,7 +51,7 @@ window.onload = async function () {
         updateCounters();
     } catch (error) {
         errors += 1;
-        alert('warning', 'Can\'t verify setup has been complete. First-time setup will be activated.');
+        alert('warning', 'Can\'t verify setup status. First-time setup may be activated.');
     }
     try {
         await checkboxFunct();
@@ -74,50 +73,34 @@ window.onload = async function () {
     }
     await wait(1500);
     for (i = 0; i < document.querySelectorAll(".close-btn").length; i++) {
-        document.querySelectorAll(".close-btn")[i].addEventListener('click', function () {
-            if (document.querySelectorAll(".popup.active").length > 0) {
-                document.body.classList.add("overflow");
-                for (i = 0; i < document.querySelectorAll(".nav-btn").length; i++) {
-                    document.querySelectorAll(".nav-btn")[i].setAttribute('tabindex', '-1');
-                }
-                for (i = 0; i < document.querySelectorAll(".subject-desc").length; i++) {
-                    document.querySelectorAll(".subject-desc")[i].setAttribute('tabindex', '-1');
-                }
-            } else {
-                document.body.classList.remove("overflow");
-                for (i = 0; i < document.querySelectorAll(".nav-btn").length; i++) {
-                    document.querySelectorAll(".nav-btn")[i].setAttribute('tabindex', '1');
-                }
-                for (i = 0; i < document.querySelectorAll(".subject-desc").length; i++) {
-                    document.querySelectorAll(".subject-desc")[i].setAttribute('tabindex', '1');
-                }
-            }
-        })
+        document.querySelectorAll(".close-btn")[i].addEventListener('click', tabIndexer());
     }
     for (i = 0; i < document.querySelectorAll(".nav-btn").length; i++) {
-        document.querySelectorAll(".nav-btn")[i].addEventListener('click', function () {
-            if (document.querySelectorAll(".popup.active").length > 0) {
-                document.body.classList.add("overflow");
-                for (i = 0; i < document.querySelectorAll(".nav-btn").length; i++) {
-                    document.querySelectorAll(".nav-btn")[i].setAttribute('tabindex', '-1');
-                }
-                for (i = 0; i < document.querySelectorAll(".subject-desc").length; i++) {
-                    document.querySelectorAll(".subject-desc")[i].setAttribute('tabindex', '-1');
-                }
-            } else {
-                document.body.classList.remove("overflow");
-                for (i = 0; i < document.querySelectorAll(".nav-btn").length; i++) {
-                    document.querySelectorAll(".nav-btn")[i].setAttribute('tabindex', '1');
-                }
-                for (i = 0; i < document.querySelectorAll(".subject-desc").length; i++) {
-                    document.querySelectorAll(".subject-desc")[i].setAttribute('tabindex', '1');
-                }
-            }
-        })
+        document.querySelectorAll(".nav-btn")[i].addEventListener('click', tabIndexer());
     }
     finishedLoading();
 }
+function tabIndexer() {
+    if (document.querySelectorAll(".popup.active").length > 0) {
+        document.body.classList.add("overflow");
+        for (i = 0; i < document.querySelectorAll(".nav-btn").length; i++) {
+            document.querySelectorAll(".nav-btn")[i].setAttribute('tabindex', '-1');
+        }
+        for (i = 0; i < document.querySelectorAll(".subject-desc").length; i++) {
+            document.querySelectorAll(".subject-desc")[i].setAttribute('tabindex', '-1');
+        }
+    } else {
+        document.body.classList.remove("overflow");
+        for (i = 0; i < document.querySelectorAll(".nav-btn").length; i++) {
+            document.querySelectorAll(".nav-btn")[i].setAttribute('tabindex', '1');
+        }
+        for (i = 0; i < document.querySelectorAll(".subject-desc").length; i++) {
+            document.querySelectorAll(".subject-desc")[i].setAttribute('tabindex', '1');
+        }
+    }
+}
 function alert(type, info, duration) {
+
     let alert = document.createElement("div");
     alert.classList.add(type);
     alert.classList.add("alert");
@@ -144,7 +127,6 @@ async function wait(ms) {
 }
 async function updateCounters(okay) {
     if (okay === 'no') {
-        document.querySelectorAll(".status")[tasks].classList.add('complete');
     } else {
         document.querySelectorAll(".status")[tasks].classList.add('complete');
     }
@@ -179,12 +161,15 @@ async function setup(action) {
         /*End broken input checks*/
         if (setup_screen <= setup_interfaces.length - 2) {
             document.getElementById("next-button").classList.add("disabled");
+            document.getElementById("next-button").setAttribute('tabindex', '-1');
             setup_interfaces[setup_screen].classList.remove('active');
             setup_screen += 1;
             document.getElementById("prev-button").classList.remove("disabled");
+            document.getElementById("prev-button").setAttribute('tabindex', '1');
             await wait(300);
             if (!(setup_screen >= setup_interfaces.length - 1)) {
                 document.getElementById("next-button").classList.remove("disabled");
+                document.getElementById("next-button").setAttribute('tabindex', '1');
             }
             setup_interfaces[setup_screen].classList.add('active');
         }
@@ -193,18 +178,23 @@ async function setup(action) {
     if (action === 'back') {
         if (setup_screen >= 1 && setup_screen <= setup_interfaces.length) {
             document.getElementById("prev-button").classList.add("disabled");
+            document.getElementById("prev-button").setAttribute('tabindex', '-1');
             setup_interfaces[setup_screen].classList.remove('active');
             setup_screen -= 1;
             await wait(300);
             if (!setup_screen < 1) {
                 document.getElementById("prev-button").classList.remove("disabled");
+                document.getElementById("prev-button").setAttribute('tabindex', '1');
             }
             setup_interfaces[setup_screen].classList.add('active');
             document.getElementById("next-button").classList.remove("disabled");
+            document.getElementById("next-button").setAttribute('tabindex', '1');
         }
     }
     if (action === 'done') {
-        localStorage.setItem('username', document.getElementById("username-input").value || 'Guest');
+        if (pass(localStorage.getItem('username')) !== true) {
+            localStorage.setItem('username', document.getElementById("username-input").value || 'Guest');
+        }
         if (pass(localStorage.getItem('points')) !== true) {
             localStorage.setItem('points', 0);
         } else {
@@ -218,17 +208,19 @@ async function setup(action) {
         if (pass(localStorage.getItem('schoolName')) !== true) {
             localStorage.setItem('schoolName', document.getElementById("school-input").value || '');
         }
-        let subjectNames = [];
-        for (i = 0; i < document.querySelectorAll('.subject-page').length; i++) {
-            let selectedPage = document.querySelectorAll(".subject-page")[i];
-            if (selectedPage.querySelectorAll(".subject-pill").length > 0) {
-                subjectNames.push([]);
-                for (let j = 0; j < selectedPage.querySelectorAll('.subject-pill').length; j++) {
-                    subjectNames[i].push(selectedPage.querySelectorAll('.subject-pill')[j].innerHTML);
+        if (pass(localStorage.getItem("subjectNames")) !== true) {
+            let subjectNames = [];
+            for (i = 0; i < document.querySelectorAll('.subject-page').length; i++) {
+                let selectedPage = document.querySelectorAll(".subject-page")[i];
+                if (selectedPage.querySelectorAll(".subject-pill").length > 0) {
+                    subjectNames.push([]);
+                    for (let j = 0; j < selectedPage.querySelectorAll('.subject-pill').length; j++) {
+                        subjectNames[i].push(selectedPage.querySelectorAll('.subject-pill')[j].innerHTML);
+                    }
                 }
             }
+            localStorage.setItem("subjectNames", JSON.stringify(subjectNames));
         }
-        localStorage.setItem("subjectNames", JSON.stringify(subjectNames));
         localStorage.setItem('setup', '1');
         document.getElementById('setup').classList.remove('active');
         document.body.classList.remove("overflow");
@@ -238,10 +230,20 @@ async function setup(action) {
     }
 }
 async function setupCheck() {
+    if (pass(localStorage.getItem('username')) == true) {
+        document.querySelectorAll(".setup-sect")[1].remove();
+    }
+    if (pass(localStorage.getItem('school-name')) === true) {
+        document.querySelectorAll(".setup-sect")[2].remove();
+    }
+    if (pass(localStorage.getItem('subjectNames') === true)) {
+        document.querySelectorAll(".setup-sect")[3].remove();
+    }
     if (localStorage.getItem('setup') !== '1') {
         document.getElementById('setup').classList.add("active");
+        tabIndexer();
     }
-
+    setup_interfaces = document.querySelectorAll('.setup-sect');
 }
 async function initializeData() {
     if (pass(localStorage.getItem('pages')) === true) {
@@ -282,8 +284,6 @@ async function initializeData() {
             parsedCheckboxes = JSON.parse(localStorage.getItem("checkedSubjects"));
         }
         catch (error) {
-
-            console.log(localStorage.getItem("checkedSubjects"));
             parsedCheckboxes = [];
             return false;
         }
@@ -368,7 +368,7 @@ function useTheme(selection) {
     theme = theme.replace('hsl', '');
     theme = theme.split(',');
     theme2 = theme[2].replace('%', '');
-    theme3 = Number(theme2) - 4;
+    theme3 = Number(theme2) - 3;
     if (theme3 < 0) {
         theme3 = 0;
     }
@@ -385,14 +385,14 @@ function useTheme(selection) {
     document.querySelectorAll(".theme-btn")[selection].id = ('selected-btn');
     if (document.querySelectorAll('.theme-btn')[selection].getAttribute('color') === 'dark') {
         document.documentElement.style.setProperty('--c1', 'black');
-        console.log('dark');
+
         document.documentElement.style.setProperty('--c2', 'white');
-        document.getElementById('logo').setAttribute('src', 'logo_black2.png');
+        document.getElementById('logo-img').setAttribute('src', 'logo_black2.png');
         document.getElementById('load-img').setAttribute('src', 'logo_black2.png');
     } else {
         document.documentElement.style.setProperty('--c1', 'white');
         document.documentElement.style.setProperty('--c2', 'black');
-        document.getElementById('logo').setAttribute('src', 'logo_white2.png');
+        document.getElementById('logo-img').setAttribute('src', 'logo_white2.png');
         document.getElementById('load-img').setAttribute('src', 'logo_white2.png');
     }
     localStorage.setItem('theme', selection);
@@ -424,7 +424,7 @@ function toggleValues(identifier, targetElement, changedValue) {
             document.getElementById(targetElement).style.removeProperty(changedValue[0]);
         }
         else {
-            console.log(changedValue);
+
             document.getElementById(targetElement).style[changedValue[0]] = changedValue[1];
         }
     }
@@ -432,8 +432,8 @@ function toggleValues(identifier, targetElement, changedValue) {
 async function scrollGrids() {
     document.getElementById("grid-cont").classList.add("inactive");
     grids[counter].classList.remove('active');
-    console.log(counter);
-    await wait(300);
+
+    await wait(600);
     if (counter === (grids.length - 1)) {
         grids[0].classList.add('active');
         counter = 0;
@@ -451,7 +451,7 @@ function removeStorage(name) {
 }
 function feedbackLink() {
     let fullLink = "https://docs.google.com/forms/d/e/1FAIpQLScq-h3NGTolFl5qq2NEcNcFDhR_WuW4CI4Y6C3UhDdh5oyBCQ/viewform?usp=pp_url&entry.846208872=" + document.getElementById("feedback_name").value + '&entry.1481142380=' + document.getElementById("feedback_email").value;
-    console.log(fullLink);
+
     window.open(fullLink);
 }
 function syncSettings() {
@@ -468,7 +468,7 @@ function syncSettings() {
 function loadSettings() {
     if (pass(localStorage.getItem('settingsArray')) == true) {
         let savedSettings = JSON.parse(localStorage.getItem("settingsArray"));
-        console.log(savedSettings);
+
         for (let i = 0; i < savedSettings.length; i++) {
             if (savedSettings[i] === 1) {
                 document.getElementById("settings").querySelectorAll(".setting-toggle")[i].click();
@@ -558,7 +558,7 @@ function customSubjects(subject_action, pageCont /*optional*/) {
 
     }
     if (subject_action === 'add') {
-        console.log(pageCont.parentElement);
+
         if (pageCont.parentElement.querySelectorAll('.subject-input')[0].value === '' || pageCont.parentElement.querySelectorAll('.subject-input')[0].value == null || pageCont.parentElement.querySelectorAll('.subject-input')[0].value == undefined) {
             alert("warning", 'Nothing to add. Enter a name and try again.');
             return;
