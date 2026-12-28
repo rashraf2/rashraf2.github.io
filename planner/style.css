@@ -347,9 +347,8 @@ button.disabled:focus-visible {
 .script-cont {
     width: 100%;
     background-color: var(--b1);
-    padding: var(--n3);
-    padding-inline:var(--n2);
-    border-radius: var(--n1);
+    padding: var(--n2);
+    border-radius: var(--n2);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -761,8 +760,8 @@ button.disabled:focus-visible {
     width: 100%;
     font-size: 1.3em;
     background-color: var(--b1);
-    padding: calc(var(--n1) * 0.75);
-    border-radius: var(--n1);
+    padding: var(--n2);
+    border-radius: var(--n2);
 }
 
 .setting-toggle {
