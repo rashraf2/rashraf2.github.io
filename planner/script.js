@@ -9,6 +9,7 @@ let selection;
 let targetElement;
 let identifier;
 let changedValue;
+let loaderTimeout = setTimeout(() => document.getElementById("loading-screen").classList.remove("hidden"), 500);
 let counter = 0;
 let setup_screen = 0;
 let username;
@@ -76,7 +77,6 @@ async function loaderFunct() {
     if (errors !== 0) {
         alert('warning', 'Loading has finished with ' + errors + ' errors!');
     }
-    await wait(1500);
     for (i = 0; i < document.querySelectorAll(".close-btn").length; i++) {
         document.querySelectorAll(".close-btn")[i].addEventListener('click', tabIndexer);
     }
@@ -141,13 +141,18 @@ async function updateCounters(okay) {
     }
     tasks += 1;
 }
-function finishedLoading() {
+async function finishedLoading() {
+    clearTimeout(loaderTimeout);
     let grids = document.querySelectorAll('.subject-grid');
     document.getElementById("loading-screen").classList.add("hidden");
     if (!document.getElementById("setup").classList.contains("active")) {
         document.body.classList.remove('overflow');
     } else {
         document.getElementById("grid-cont").classList.add("inactive");
+    }
+    await wait(500);
+    if (!document.getElementById("loading-screen").classList.contains("hidden")) {
+        document.getElementById("loading-screen").classList.add("hidden");
     }
 }
 async function setup(action) {
