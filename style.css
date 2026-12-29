@@ -23,7 +23,7 @@ body {
     gap: var(--n1);
     flex-direction: column;
     color: white;
-    background: hsl(0, 0%, 15%);
+    background: hsl(0, 0%, 25%);
     font-family: "Manrope", Arial, Helvetica, sans-serif;
 }
 .title {
@@ -64,7 +64,11 @@ html {
 .text-cont.head {
     font-size: 0.85em;
 }
-
+.button-cont {
+    gap:var(--n2);
+    display:flex;
+    flex-wrap:wrap;
+}
 .grid {
     display: grid;
     gap: var(--n1);
@@ -75,7 +79,7 @@ html {
     display: flex;
     width: 100%;
     flex-direction: column;
-    background: hsl(0, 0%, 20%);
+    background: hsl(0, 0%, 35%);
     padding: var(--n1);
     gap: var(--n2);
     border-radius: var(--n2);
@@ -90,13 +94,13 @@ html {
     font-family: inherit;
     border-radius: var(--n2);
     border: none;
-    background: hsl(0, 0%, 35%);
+    background: hsl(0, 0%, 45%);
     color: white;
     transition: 0.3s;
 }
 
 .item-btn:hover {
-    background: hsl(0, 0%, 45%);
+    background: hsl(0, 0%, 55%);
 }
 
 img {
