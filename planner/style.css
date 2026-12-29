@@ -369,6 +369,10 @@ button.disabled:focus-visible {
     content: "check";
 }
 
+.status.error::after {
+    content: "close";
+}
+
 
 #load-img {
     width: 25%;
@@ -527,7 +531,7 @@ button.disabled:focus-visible {
     font-weight: normal;
     font-size: 0.75em;
     overflow: hidden;
-    max-width: 75%;
+    max-width: 40vw;
     white-space: nowrap;
     text-overflow: ellipsis;
 

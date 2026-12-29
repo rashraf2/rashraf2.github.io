@@ -3,7 +3,7 @@
 
 <head>
     <link rel="stylesheet" href="../transitions.css">
-    <link rel="stylesheet" href="style.css?v=2.1e_release">
+    <link rel="stylesheet" href="style.css?v=2.1f_release">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -82,7 +82,8 @@
             <div class="title-cont">
                 <h1 class="popup-title">Space Name</h1>
                 <h2 class="description">Shows up beside the logo. This is optional - leaving it blank will only keep the
-                    Planner logo visible. This won't show up on most phone screens, since they're usually too small.</h2>
+                    Planner logo visible. This won't show up on most phone screens, since they're usually too small.
+                </h2>
             </div>
             <input type="text" id="school-input" aria-label='Name of your classroom, or study space'
                 placeholder="Classroom or study space" tabindex="1">
@@ -211,11 +212,12 @@
             </div>
             <button onclick="removeStorage('schoolName'); removeStorage('setup')">Delete School / Class Name</button>
             <button onclick="removeStorage('subjects')">Delete Subject Text</button>
-            <button onclick="removeStorage('subjectNames'); removeStorage('setup');removeStorage('checkboxes')">Delete
+            <button
+                onclick="removeStorage('subjectNames'); removeStorage('setup');removeStorage('checkboxes');removeStorage('checkedSubjects')">Delete
                 All Subject Data</button>
             <button onclick="removeStorage('username'); removeStorage('setup')">Delete Username</button>
             <button onclick="removeStorage('points');removeStorage('checkedSubjects')">Delete Points</button>
-            <button onclick="removeStorage('checkboxes')">Delete Checkbox Data</button>
+            <button onclick="removeStorage('checkboxes');removeStorage('checkedSubjects')">Delete Checkbox Data</button>
             <button onclick="removeStorage('pages')">Delete App Uses</button>
             <button onclick="removeStorage('theme')">Delete Theme</button>
             <button onclick="removeStorage('settingsArray')">Delete Saved Settings</button>
@@ -382,6 +384,6 @@
             setup</button>
     </div>
 </body>
-<script src='script.js?v=2.1d_release'></script>
+<script src='script.js?v=2.1f_release'></script>
 
 </html>

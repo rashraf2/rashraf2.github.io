@@ -13,7 +13,7 @@ let counter = 0;
 let setup_screen = 0;
 let username;
 let subject_action;
-let setup_interfaces;
+let setup_interfaces = document.querySelectorAll('.setup-sect');
 let scrollTime;
 let checkboxes;
 let pages = 0;
@@ -23,13 +23,14 @@ let parsedCheckboxes = [];
 let currentDay = new Date();
 currentDay = currentDay.getDate();
 const strArray = ['Hello', 'You\'re back', 'Time to study', 'Great to see you again', 'Welcome back'];
-window.onload = async function () {
+async function loaderFunct() {
     let errors = 0;
     try {
         await loadSubjects();
         updateCounters();
     } catch (error) {
         errors += 1;
+        updateCounters('no');
         alert('error', 'Can\'t fetch subject names.');
     }
     try {
@@ -37,6 +38,7 @@ window.onload = async function () {
         updateCounters();
     } catch (error) {
         errors += 1;
+        updateCounters('no');
         alert('error', 'Can\'t fetch user info.');
     }
     try {
@@ -44,6 +46,7 @@ window.onload = async function () {
         updateCounters();
     } catch (error) {
         errors += 1;
+        updateCounters('no');
         alert('warning', 'No valid theme found.');
     }
     try {
@@ -51,6 +54,7 @@ window.onload = async function () {
         updateCounters();
     } catch (error) {
         errors += 1;
+        updateCounters('no');
         alert('warning', 'Can\'t verify setup status. First-time setup may be activated.');
     }
     try {
@@ -59,16 +63,17 @@ window.onload = async function () {
     } catch (error) {
         alert('error', 'Cannot load checkbox data.');
         errors += 1;
+        updateCounters('no');
     }
     try {
         await loadSettings();
         updateCounters();
     } catch (error) {
         errors += 1;
+        updateCounters('no');
         alert('error', 'Cannot load user settings.');
     }
-    if (errors === 0) {
-    } else {
+    if (errors !== 0) {
         alert('warning', 'Loading has finished with ' + errors + ' errors!');
     }
     await wait(1500);
@@ -81,6 +86,7 @@ window.onload = async function () {
     tabIndexer();
     finishedLoading();
 }
+window.onload = loaderFunct();
 function tabIndexer() {
     if (document.querySelectorAll(".popup.active").length > 0) {
         document.body.classList.add("overflow");
@@ -129,6 +135,7 @@ async function wait(ms) {
 }
 async function updateCounters(okay) {
     if (okay === 'no') {
+        document.querySelectorAll(".status")[tasks].classList.add('error');
     } else {
         document.querySelectorAll(".status")[tasks].classList.add('complete');
     }
@@ -224,28 +231,25 @@ async function setup(action) {
             localStorage.setItem("subjectNames", JSON.stringify(subjectNames));
         }
         localStorage.setItem('setup', '1');
-        document.getElementById('setup').classList.remove('active');
-        document.body.classList.remove("overflow");
-        userFunct();
-        loadSubjects();
-        grids = document.querySelectorAll('.subject-grid');
-        tabIndexer();
+        setTimeout(() => window.location.reload(), 2000);
+        alert('Info', "Reloading Planner. Please wait...");
     }
 }
 async function setupCheck() {
     if (pass(localStorage.getItem('username')) == true) {
-        document.querySelectorAll(".setup-sect")[1].remove();
+        setup_interfaces[1].remove();
     }
-    if (pass(localStorage.getItem('space-name')) === true) {
-        document.querySelectorAll(".setup-sect")[2].remove();
+    if (pass(localStorage.getItem('schoolName')) == true) {
+        setup_interfaces[2].remove();
     }
-    if (pass(localStorage.getItem('subjectNames') === true)) {
-        document.querySelectorAll(".setup-sect")[4].remove();
+    if (pass(localStorage.getItem('subjectNames')) == true) {
+        setup_interfaces[3].remove();
     }
     if (localStorage.getItem('setup') !== '1') {
         document.getElementById('setup').classList.add("active");
         tabIndexer();
     }
+
     setup_interfaces = document.querySelectorAll('.setup-sect');
 }
 async function initializeData() {
@@ -285,13 +289,16 @@ async function initializeData() {
         }
         try {
             parsedCheckboxes = JSON.parse(localStorage.getItem("checkedSubjects"));
+            checkedSubjects = parsedCheckboxes;
         }
         catch (error) {
             parsedCheckboxes = [];
             return false;
         }
+        console.log(parsedCheckboxes);
         for (i = 0; i < parsedCheckboxes.length; i++) {
             if (parsedCheckboxes[i] === 1) {
+                console.log(i);
                 document.querySelectorAll('.subject-marker')[i].click();
             }
             if (parsedCheckboxes[i] === 2) {
@@ -360,7 +367,6 @@ async function userFunct() {
     document.getElementById('user-progress').style.width = ((points / 6) - Math.floor(points / 6)) * 100 + '%';
     document.getElementById('username').innerHTML = username;
     if (schoolName !== '') {
-        console.log(schoolName);
         document.getElementById('space-name').innerHTML = schoolName;
     }
     else {
