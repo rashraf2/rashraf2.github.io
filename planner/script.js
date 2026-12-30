@@ -236,8 +236,8 @@ async function setup(action) {
             localStorage.setItem("subjectNames", JSON.stringify(subjectNames));
         }
         localStorage.setItem('setup', '1');
-        setTimeout(() => window.location.reload(), 2000);
-        alert('Info', "Reloading Planner. Please wait...");
+        setTimeout(() => window.location.reload(), 500);
+        alert('info', "Reloading Planner. Please wait...");
     }
 }
 async function setupCheck() {
